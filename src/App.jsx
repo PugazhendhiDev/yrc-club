@@ -150,8 +150,10 @@ function App() {
             <AlertCircle size={24} />
             <div>
               <span className="alert-title">Upcoming Event: </span>
-              {upcomingEvents.length > 0 && (
+              {upcomingEvents.length > 0 ? (
                 <span className="alert-message">{upcomingEvents[0].Title}</span>
+              ) : (
+                <span className="alert-message">No Upcoming Event</span>
               )}
             </div>
           </div>
