@@ -20,9 +20,9 @@ function App() {
   const [pastEvents, setPastEvents] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENT;
+  const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENTS;
 
-  const pastEventLink = import.meta.env.VITE_PAST_EVENT;
+  const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
 
   useEffect(() => {
     fetch(upcomingEventLink)
