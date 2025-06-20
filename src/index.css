@@ -362,6 +362,10 @@ body {
   font-size: 0.875rem;
 }
 
+.about {
+  padding: 5rem 0;
+}
+
 /* Donor Registration */
 .donor-section {
   padding: 5rem 0;

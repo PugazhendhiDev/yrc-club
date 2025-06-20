@@ -18,11 +18,14 @@ import ritLogo from "./assets/ritLogo.png";
 function App() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [pastEvents, setPastEvents] = useState({});
+  const [coreMembers, setCoreMembers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENTS;
 
   const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
+
+  const coreMembersList = import.meta.env.VITE_CORE_MEMBERS_LIST;
 
   useEffect(() => {
     fetch(upcomingEventLink)
@@ -87,6 +90,26 @@ function App() {
       .catch((error) => {
         console.error("Error fetching CSV", error);
         setLoading(false);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetch(coreMembersList)
+      .then((response) => response.text())
+      .then((csvText) => {
+        Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (results) => {
+            setCoreMembers(results.data);
+          },
+          error: (err) => {
+            console.error("Error parsing CSV", err);
+          },
+        });
+      })
+      .catch((error) => {
+        console.error("Error fetching CSV", error);
       });
   }, []);
 
@@ -269,6 +292,29 @@ function App() {
               </iframe>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="about">
+        <div className="container">
+          <h2 className="section-title">About Us</h2>
+          {loading ? (
+            <p>Loading...</p>
+          ) : (
+            coreMembers.map((event, index) => (
+              <div key={index} className="event-card">
+                <div className="event-header">
+                  <Calendar size={24} className="event-icon" />
+                  <div className="event-info">
+                    <h4>{event.Name}</h4>
+                    <p className="event-date">{event.Position}</p>
+                    <p className="event-description">{event.Department}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </section>
 
