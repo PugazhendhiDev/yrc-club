@@ -231,7 +231,7 @@ function App() {
                   </div>
                 ))
               ) : (
-                <p>No Events</p>
+                <p>No Upcoming Events</p>
               )}
             </div>
           </div>
@@ -324,23 +324,29 @@ function App() {
           <h2 className="section-title">Get in Touch</h2>
           <div className="contact-grid">
             <div className="contact-item">
-              <Phone size={24} className="contact-icon" />
               <div>
-                <h3 className="contact-label">Phone</h3>
+                <div className="contact-flex">
+                  <Phone size={24} className="contact-icon" />
+                  <h3 className="contact-label">Phone</h3>
+                </div>
                 <p className="contact-value">+91 (044) 2751 2751</p>
               </div>
             </div>
             <div className="contact-item">
-              <Mail size={24} className="contact-icon" />
               <div>
-                <h3 className="contact-label">Email</h3>
+                <div className="contact-flex">
+                  <Mail size={24} className="contact-icon" />
+                  <h3 className="contact-label">Email</h3>
+                </div>
                 <p className="contact-value">yrc@ritchennai.edu.in</p>
               </div>
             </div>
             <div className="contact-item">
-              <MapPin size={24} className="contact-icon" />
               <div>
-                <h3 className="contact-label">Location</h3>
+                <div className="contact-flex">
+                  <MapPin size={24} className="contact-icon" />
+                  <h3 className="contact-label">Location</h3>
+                </div>
                 <p className="contact-value">RIT Campus, Chennai</p>
               </div>
             </div>
