@@ -4,6 +4,7 @@ import Papa from "papaparse";
 function EventsPage() {
   const [pastEvents, setPastEvents] = useState({});
   const [loading, setLoading] = useState(true);
+  const [selectedOption, setSelectedOption] = useState("");
 
   const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
 
@@ -38,6 +39,7 @@ function EventsPage() {
             });
 
             setPastEvents(sortedGroupedEvents);
+            console.log(sortedGroupedEvents);
             setLoading(false);
           },
           error: (err) => {
@@ -52,20 +54,31 @@ function EventsPage() {
       });
   }, []);
 
+  const handleChange = (e) => {
+    setSelectedOption(e.target.value);
+  };
+
   return (
     <section id="events" className="events">
       <div className="container">
         <h2 className="section-title">Our Events</h2>
         <div className="past-events">
-          <h3 className="events-title">Past Events</h3>
-          {loading ? (
-            <p>Loading events...</p>
-          ) : Object.keys(pastEvents).length > 0 ? (
-            Object.entries(pastEvents).map(([year, events]) => (
-              <div key={year} className="academic-year">
-                <h4 className="year-title">{year}</h4>
+          <label>Select an academic year: </label>
+          <select value={selectedOption} onChange={handleChange}>
+            <option value="">-- Select --</option>
+            {Object.entries(pastEvents).map(([year, events]) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
+
+          {selectedOption && (
+            <>
+              <div className="academic-year">
+                <h4 className="year-title">{selectedOption}</h4>
                 <div className="past-event-list">
-                  {events.map((event, index) => (
+                  {pastEvents[selectedOption].map((event, index) => (
                     <div key={index} className="past-event-card">
                       <div className="past-event-header">
                         <div>
@@ -83,9 +96,7 @@ function EventsPage() {
                   ))}
                 </div>
               </div>
-            ))
-          ) : (
-            <p>No Past Events</p>
+            </>
           )}
         </div>
       </div>
