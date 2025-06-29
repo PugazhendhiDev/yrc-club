@@ -8,12 +8,12 @@ import {
   Mail,
   MapPin,
   Heart as HeartIcon,
-  Droplets,
   AlertCircle,
 } from "lucide-react";
 import Papa from "papaparse";
 import bgImage from "../assets/bgImage.avif";
 import ritLogo from "../assets/ritLogo.png";
+import { Link } from "react-router";
 
 function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
@@ -54,6 +54,7 @@ function HomePage() {
           skipEmptyLines: true,
           complete: (results) => {
             setCoreMembers(results.data);
+            setLoading(false);
           },
           error: (err) => {
             console.error("Error parsing CSV", err);
@@ -84,7 +85,7 @@ function HomePage() {
               </div>
               <div className="nav-links">
                 <a href="#about">About</a>
-                <a href="#events">Events</a>
+                <Link to="/events">Events</Link>
                 <a href="#donor">Become a Donor</a>
                 <a href="#contact">Contact</a>
               </div>
@@ -159,18 +160,15 @@ function HomePage() {
       </section>
 
       {/* Events Section */}
-      <section id="events" className="events">
-        <div className="container">
-          <h2 className="section-title">Our Events</h2>
+      {upcomingEvents.length > 0 && (
+        <section id="events" className="events">
+          <div className="container">
+            <h2 className="section-title">Upcoming Events</h2>
 
-          {/* Upcoming Events */}
-          <div className="upcoming-events">
-            <h3 className="events-title">Upcoming Events</h3>
-            <div className="event-list">
-              {loading ? (
-                <p>Loading events...</p>
-              ) : upcomingEvents.length > 0 ? (
-                upcomingEvents.map((event, index) => (
+            {/* Upcoming Events */}
+            <div className="upcoming-events">
+              <div className="event-list">
+                {upcomingEvents.map((event, index) => (
                   <div key={index} className="event-card">
                     <div className="event-header">
                       <Calendar size={24} className="event-icon" />
@@ -181,21 +179,18 @@ function HomePage() {
                       </div>
                     </div>
                   </div>
-                ))
-              ) : (
-                <p>No Upcoming Events</p>
-              )}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Blood Donor Registration */}
       <section id="donor" className="donor-section">
         <div className="container">
           <div className="donor-form-container">
             <div className="donor-header">
-              <Droplets size={32} className="donor-icon" />
               <h2 className="section-title">Become a Blood Donor</h2>
             </div>
             <div className="donor-form">

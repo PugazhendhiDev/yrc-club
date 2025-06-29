@@ -1,16 +1,4 @@
 import React, { useState, useEffect } from "react";
-import {
-  Heart,
-  Users,
-  Calendar,
-  ArrowRight,
-  Phone,
-  Mail,
-  MapPin,
-  Heart as HeartIcon,
-  Droplets,
-  AlertCircle,
-} from "lucide-react";
 import Papa from "papaparse";
 
 function EventsPage() {
