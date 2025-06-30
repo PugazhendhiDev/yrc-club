@@ -63,15 +63,21 @@ function EventsPage() {
       <div className="container">
         <h2 className="section-title">Our Events</h2>
         <div className="past-events">
-          <label>Select an academic year: </label>
-          <select value={selectedOption} onChange={handleChange}>
-            <option value="">-- Select --</option>
-            {Object.entries(pastEvents).map(([year, events]) => (
-              <option key={year} value={year}>
-                {year}
-              </option>
-            ))}
-          </select>
+          <div className="wrapper">
+            <label>Select an academic year: </label>
+            <select
+              value={selectedOption}
+              onChange={handleChange}
+              className="dropdown"
+            >
+              <option value="">-- Select --</option>
+              {Object.entries(pastEvents).map(([year, events]) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
+          </div>
 
           {selectedOption && (
             <>

@@ -159,6 +159,12 @@ function HomePage() {
         </div>
       </section>
 
+      <div className="wrapper">
+        <Link className="event-button" to="/events">
+          Our events <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
+        </Link>
+      </div>
+
       {/* Events Section */}
       {upcomingEvents.length > 0 && (
         <section id="events" className="events">

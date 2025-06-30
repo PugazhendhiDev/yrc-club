@@ -272,6 +272,47 @@ body {
   color: #666;
 }
 
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 0 100px 0;
+}
+
+.event-button {
+  display: none;
+}
+
+.dropdown {
+  padding: 10px;
+  border-radius: 30px;
+  border: 2px solid #000;
+}
+
+@media (max-width: 768px) {
+  .event-button {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    background-color: white;
+    color: #7f1d1d;
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+    border: 2px solid #7f1d1d;
+  }
+
+  .event-button:hover {
+    background-color: #fee2e2;
+  }
+}
+
 /* Events */
 .events {
   padding: 5rem 0;
