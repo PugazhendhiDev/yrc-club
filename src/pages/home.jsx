@@ -159,7 +159,7 @@ function HomePage() {
         </div>
       </section>
 
-      <div className="wrapper">
+      <div className="event-button-wrapper">
         <Link className="event-button" to="/events">
           Our events <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
         </Link>
