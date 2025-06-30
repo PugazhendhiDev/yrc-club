@@ -39,7 +39,6 @@ function EventsPage() {
             });
 
             setPastEvents(sortedGroupedEvents);
-            console.log(sortedGroupedEvents);
             setLoading(false);
           },
           error: (err) => {
