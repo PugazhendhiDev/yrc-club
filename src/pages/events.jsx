@@ -5,6 +5,10 @@ function EventsPage() {
   const [pastEvents, setPastEvents] = useState({});
   const [loading, setLoading] = useState(true);
   const [selectedOption, setSelectedOption] = useState("");
+  const [popup, triggerPopup] = useState({
+    isEnabled: false,
+    event: null
+  });
 
   const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
 
@@ -58,54 +62,67 @@ function EventsPage() {
   };
 
   return (
-    <section id="events" className="events">
-      <div className="container">
-        <h2 className="section-title">Our Events</h2>
-        <div className="past-events">
-          <div className="wrapper">
-            <label>Select an academic year: </label>
-            <select
-              value={selectedOption}
-              onChange={handleChange}
-              className="dropdown"
-            >
-              <option value="">-- Select --</option>
-              {Object.entries(pastEvents).map(([year, events]) => (
-                <option key={year} value={year}>
-                  {year}
-                </option>
-              ))}
-            </select>
-          </div>
+    <>
+      <section id="events" className="events">
+        <div className="container">
+          <h2 className="section-title">Our Events</h2>
+          <div className="past-events">
+            <div className="wrapper">
+              <label>Select an academic year: </label>
+              <select
+                value={selectedOption}
+                onChange={handleChange}
+                className="dropdown"
+              >
+                <option value="">-- Select --</option>
+                {Object.entries(pastEvents).map(([year, events]) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {selectedOption && (
-            <>
-              <div className="academic-year">
-                <h4 className="year-title">{selectedOption}</h4>
-                <div className="past-event-list">
-                  {pastEvents[selectedOption].map((event, index) => (
-                    <div key={index} className="past-event-card">
-                      <div className="past-event-header">
-                        <div>
-                          <h4 className="event-title">{event.Title}</h4>
-                          <p className="event-date">{event.Date}</p>
-                          <p className="event-description">
-                            {event.Description}
-                          </p>
-                          {event.Impact && (
-                            <div className="impact-badge">{event.Impact}</div>
-                          )}
+            {selectedOption && (
+              <>
+                <div className="academic-year">
+                  <h4 className="year-title">{selectedOption}</h4>
+                  <div className="past-event-list">
+                    {pastEvents[selectedOption].map((event, index) => (
+                      <div key={index} className="past-event-card" onClick={() => triggerPopup({ isEnabled: true, event: index })}>
+                        <div className="past-event-header">
+                          <img className="event-image" src={event.Image_link} />
+                          <div className="event-card-details">
+                            <h4 className="event-title">{event.Title}</h4>
+                            <p className="event-date">{event.Date}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </>
-          )}
+              </>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {popup.isEnabled && <div className="popup" onClick={() => triggerPopup({ isEnabled: false, event: null })}>
+        <div className="popup-card" onClick={(e) => e.stopPropagation()}>
+          <img className="popup-image" src={pastEvents[selectedOption][popup.event].Image_link} />
+          <div className="popup-card-details">
+            <h4 className="event-title">{pastEvents[selectedOption][popup.event].Title}</h4>
+            <p className="event-date">{pastEvents[selectedOption][popup.event].Date}</p>
+            <p className="event-description">
+              {pastEvents[selectedOption][popup.event].Description}
+            </p>
+            {pastEvents[selectedOption][popup.event].Impact && (
+              <div className="impact-badge">{pastEvents[selectedOption][popup.event].Impact}</div>
+            )}
+          </div>
+        </div>
+      </div>}
+    </>
   );
 }
 
