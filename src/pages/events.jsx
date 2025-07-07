@@ -61,6 +61,18 @@ function EventsPage() {
     setSelectedOption(e.target.value);
   };
 
+  useEffect(() => {
+    if (popup.isEnabled) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [popup.isEnabled]);
+
   return (
     <>
       <section id="events" className="events">
