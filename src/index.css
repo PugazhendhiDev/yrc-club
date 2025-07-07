@@ -446,7 +446,7 @@ body {
 .popup-image {
   width: 400px;
   height: 300px;
-  border-radius: 0.5rem;
+  border-radius: 10px;
   object-fit: cover;
 }
 

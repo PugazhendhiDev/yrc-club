@@ -25,45 +25,60 @@ function HomePage() {
   const coreMembersList = import.meta.env.VITE_CORE_MEMBERS_LIST;
 
   useEffect(() => {
-    fetch(upcomingEventLink)
-      .then((response) => response.text())
-      .then((csvText) => {
-        Papa.parse(csvText, {
-          header: true,
-          skipEmptyLines: true,
-          complete: (results) => {
-            const reversedEvents = results.data.reverse();
-            setUpcomingEvents(reversedEvents);
-          },
-          error: (err) => {
-            console.error("Error parsing CSV", err);
-          },
+    if (sessionStorage.getItem("upcoming_events")) {
+      const data = sessionStorage.getItem("upcoming_events");
+      setUpcomingEvents(JSON.parse(data));
+    }
+    else {
+      fetch(upcomingEventLink)
+        .then((response) => response.text())
+        .then((csvText) => {
+          Papa.parse(csvText, {
+            header: true,
+            skipEmptyLines: true,
+            complete: (results) => {
+              const reversedEvents = results.data.reverse();
+              setUpcomingEvents(reversedEvents);
+              sessionStorage.setItem("upcoming_events", JSON.stringify(reversedEvents));
+            },
+            error: (err) => {
+              console.error("Error parsing CSV", err);
+            },
+          });
+        })
+        .catch((error) => {
+          console.error("Error fetching CSV", error);
         });
-      })
-      .catch((error) => {
-        console.error("Error fetching CSV", error);
-      });
+    }
   }, []);
 
   useEffect(() => {
-    fetch(coreMembersList)
-      .then((response) => response.text())
-      .then((csvText) => {
-        Papa.parse(csvText, {
-          header: true,
-          skipEmptyLines: true,
-          complete: (results) => {
-            setCoreMembers(results.data);
-            setLoading(false);
-          },
-          error: (err) => {
-            console.error("Error parsing CSV", err);
-          },
+    if (sessionStorage.getItem("core_members")) {
+      const data = sessionStorage.getItem("core_members");
+      setCoreMembers(JSON.parse(data));
+      setLoading(false);
+    }
+    else {
+      fetch(coreMembersList)
+        .then((response) => response.text())
+        .then((csvText) => {
+          Papa.parse(csvText, {
+            header: true,
+            skipEmptyLines: true,
+            complete: (results) => {
+              setCoreMembers(results.data);
+              sessionStorage.setItem("core_members", JSON.stringify(results.data));
+              setLoading(false);
+            },
+            error: (err) => {
+              console.error("Error parsing CSV", err);
+            },
+          });
+        })
+        .catch((error) => {
+          console.error("Error fetching CSV", error);
         });
-      })
-      .catch((error) => {
-        console.error("Error fetching CSV", error);
-      });
+    }
   }, []);
 
   return (
