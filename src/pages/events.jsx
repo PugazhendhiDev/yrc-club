@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from "react";
+import {
+  XCircleIcon
+} from "lucide-react";
 import Papa from "papaparse";
 
 function EventsPage() {
@@ -127,6 +130,7 @@ function EventsPage() {
       </section>
 
       {popup.isEnabled && <div className="popup" onClick={() => triggerPopup({ isEnabled: false, event: null })}>
+        <div className="popup-close" onClick={() => triggerPopup({ isEnabled: false, event: null })}><XCircleIcon size={40} /></div>
         <div className="popup-card" onClick={(e) => e.stopPropagation()}>
           <img className="popup-image" src={pastEvents[selectedOption][popup.event].Image_link} />
           <div className="popup-card-details">
