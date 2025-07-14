@@ -9,6 +9,7 @@ import {
   MapPin,
   Heart as HeartIcon,
   AlertCircle,
+  Instagram,
 } from "lucide-react";
 import Papa from "papaparse";
 import bgImage from "../assets/bgImage.avif";
@@ -236,18 +237,19 @@ function HomePage() {
           {loading ? (
             <p>Loading...</p>
           ) : (
-            coreMembers.map((event, index) => (
-              <div key={index} className="event-card">
-                <div className="event-header">
-                  <Calendar size={24} className="event-icon" />
-                  <div className="event-info">
-                    <h4>{event.Name}</h4>
-                    <p className="event-date">{event.Position}</p>
-                    <p className="event-description">{event.Department}</p>
-                  </div>
-                </div>
-              </div>
-            ))
+            <>
+              <h2 className="section-title">Welcome to the Youth Red Cross Club (YRC)</h2>
+              <p>The Youth Red Cross is a voluntary humanitarian organization dedicated to fostering health, safety, service, and social responsibility among youth. Rooted in the core principles of the Red Cross—humanity, impartiality, neutrality, independence, voluntary service, unity, and universality—our club empowers students to lead with empathy, serve their communities, and respond effectively in times of need.</p>
+              <p>At our institution, the YRC serves as a welfare-driven club that nurtures leadership, compassion, and awareness among students through a variety of educational, social, and wellness-based initiatives. Through hands-on experiences, workshops, and outreach programs, we build a culture of care and civic responsibility.</p>
+              <h2>What We Do:</h2>
+              <ul>
+                <li>Promote health and hygiene awareness</li>
+                <li>Organize emergency and disaster preparedness training</li>
+                <li>Foster leadership and team-building skills</li>
+                <li>Serve the community through service-oriented programs</li>
+                <li>Encourage youth participation in social causes</li>
+              </ul>
+            </>
           )}
         </div>
       </section>
@@ -263,7 +265,7 @@ function HomePage() {
                   <Phone size={24} className="contact-icon" />
                   <h3 className="contact-label">Phone</h3>
                 </div>
-                <p className="contact-value">+91 (044) 2751 2751</p>
+                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="tel:+91 (044) 2751 2751">+91 (044) 2751 2751</a></p>
               </div>
             </div>
             <div className="contact-item">
@@ -272,7 +274,7 @@ function HomePage() {
                   <Mail size={24} className="contact-icon" />
                   <h3 className="contact-label">Email</h3>
                 </div>
-                <p className="contact-value">yrc@ritchennai.edu.in</p>
+                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="mailto:yrc@ritchennai.edu.in">yrc@ritchennai.edu.in</a></p>
               </div>
             </div>
             <div className="contact-item">
@@ -281,7 +283,16 @@ function HomePage() {
                   <MapPin size={24} className="contact-icon" />
                   <h3 className="contact-label">Location</h3>
                 </div>
-                <p className="contact-value">RIT Campus, Chennai</p>
+                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="https://maps.app.goo.gl/sfBsN9gSusexSmsZ8">RIT Campus, Chennai</a></p>
+              </div>
+            </div>
+            <div className="contact-item">
+              <div>
+                <div className="contact-flex">
+                  <Instagram size={24} className="contact-icon" />
+                  <h3 className="contact-label">Instagram</h3>
+                </div>
+                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="https://www.instagram.com/rit._.yrc/">Instagram/rit._.yrc</a></p>
               </div>
             </div>
           </div>

@@ -116,6 +116,10 @@ body {
   color: #fecaca;
 }
 
+.link {
+  text-decoration: none;
+}
+
 .hero-content {
   position: relative;
   z-index: 10;
@@ -307,12 +311,6 @@ body {
 
 .event-button:hover {
   background-color: #fee2e2;
-}
-
-.dropdown {
-  padding: 10px;
-  border-radius: 30px;
-  border: 2px solid #000;
 }
 
 @media (max-width: 768px) {

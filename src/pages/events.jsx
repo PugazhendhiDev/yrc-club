@@ -3,8 +3,10 @@ import {
   XCircleIcon
 } from "lucide-react";
 import Papa from "papaparse";
+import Select from "react-dropdown-select";
 
 function EventsPage() {
+  const [pastYear, setPastYear] = useState([]);
   const [pastEvents, setPastEvents] = useState({});
   const [loading, setLoading] = useState(true);
   const [selectedOption, setSelectedOption] = useState("");
@@ -67,9 +69,24 @@ function EventsPage() {
     }
   }, []);
 
-  const handleChange = (e) => {
-    setSelectedOption(e.target.value);
+  useEffect(() => {
+    const years = Object.keys(pastEvents).sort((a, b) => b.localeCompare(a));
+    const formattedYears = years.map((year) => ({
+      id: year,
+      name: year
+    }));
+    setPastYear(formattedYears);
+  }, [pastEvents]);
+
+
+  const handleSelectChange = (values) => {
+    if (values.length > 0) {
+      setSelectedOption(values[0].id);
+    } else {
+      setSelectedOption("");
+    }
   };
+
 
   useEffect(() => {
     if (popup.isEnabled) {
@@ -91,18 +108,14 @@ function EventsPage() {
           <div className="past-events">
             <div className="wrapper">
               <label>Select an academic year: </label>
-              <select
-                value={selectedOption}
-                onChange={handleChange}
-                className="dropdown"
-              >
-                <option value="">-- Select --</option>
-                {Object.entries(pastEvents).map(([year, events]) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
+              <Select
+                style={{ width: "250px" }}
+                options={pastYear}
+                labelField="name"
+                valueField="id"
+                onChange={handleSelectChange}
+                values={selectedOption ? [{ id: selectedOption, name: selectedOption }] : []}
+              />
             </div>
 
             {selectedOption && (
