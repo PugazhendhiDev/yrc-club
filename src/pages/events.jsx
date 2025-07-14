@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   XCircleIcon
 } from "lucide-react";
 import Papa from "papaparse";
 import Select from "react-dropdown-select";
+import { extractColors } from "extract-colors";
 
 function EventsPage() {
   const [pastYear, setPastYear] = useState([]);
@@ -14,6 +15,7 @@ function EventsPage() {
     isEnabled: false,
     event: null
   });
+  const popupCardRef = useRef(null);
 
   const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
 
@@ -87,12 +89,25 @@ function EventsPage() {
     }
   };
 
-
   useEffect(() => {
     if (popup.isEnabled) {
       document.body.style.overflow = "hidden";
+      async function handleExtractColor() {
+        try {
+          const colors = await extractColors(pastEvents[selectedOption][popup.event].Image_link);
+          const maxAreaColor = colors.reduce((max, curr) => curr.area > max.area ? curr : max, colors[0]);
+          if (popupCardRef.current) {
+            popupCardRef.current.style.backgroundColor = maxAreaColor.hex;
+          }
+        } catch (error) {
+          console.error(error);
+        }
+      }
+
+      handleExtractColor();
     } else {
       document.body.style.overflow = "";
+      document.body.style.backgroundColor = "";
     }
 
     return () => {
@@ -144,7 +159,7 @@ function EventsPage() {
 
       {popup.isEnabled && <div className="popup" onClick={() => triggerPopup({ isEnabled: false, event: null })}>
         <div className="popup-close" onClick={() => triggerPopup({ isEnabled: false, event: null })}><XCircleIcon size={40} /></div>
-        <div className="popup-card" onClick={(e) => e.stopPropagation()}>
+        <div className="popup-card" ref={popupCardRef} onClick={(e) => e.stopPropagation()}>
           <img className="popup-image" src={pastEvents[selectedOption][popup.event].Image_link} />
           <div className="popup-card-details">
             <h4 className="event-title">{pastEvents[selectedOption][popup.event].Title}</h4>
