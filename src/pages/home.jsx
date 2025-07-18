@@ -249,6 +249,12 @@ function HomePage() {
                 <li>Serve the community through service-oriented programs</li>
                 <li>Encourage youth participation in social causes</li>
               </ul>
+
+              <div className="about-button-wrapper">
+                <Link className="about-button" to="/our-team">
+                  Our Team <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
+                </Link>
+              </div>
             </>
           )}
         </div>

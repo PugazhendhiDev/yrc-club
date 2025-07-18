@@ -162,7 +162,7 @@ function EventsPage() {
         <div className="popup-card" ref={popupCardRef} onClick={(e) => e.stopPropagation()}>
           <img className="popup-image" src={pastEvents[selectedOption][popup.event].Image_link} />
           <div className="popup-card-details">
-            <h4 className="event-title">{pastEvents[selectedOption][popup.event].Title}</h4>
+            <h4 className="event-title title">{pastEvents[selectedOption][popup.event].Title}</h4>
             <p className="event-date">{pastEvents[selectedOption][popup.event].Date}</p>
             <p className="event-description">
               {pastEvents[selectedOption][popup.event].Description}

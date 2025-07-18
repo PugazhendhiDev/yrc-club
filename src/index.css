@@ -292,7 +292,8 @@ body {
   display: none;
 }
 
-.event-button {
+.event-button,
+.about-button {
   margin-top: 2rem;
   display: inline-flex;
   align-items: center;
@@ -309,7 +310,8 @@ body {
   border: 2px solid #7f1d1d;
 }
 
-.event-button:hover {
+.event-button:hover,
+.about-button:hover {
   background-color: #fee2e2;
 }
 
@@ -343,6 +345,12 @@ body {
   height: 250px;
   border-radius: 0.5rem;
   object-fit: cover;
+  transition: transform 0.5s;
+  background-color: #666;
+}
+
+.event-image:hover {
+  transform: scale(1.05);
 }
 
 .event-title {
@@ -422,7 +430,7 @@ body {
   padding: 20px;
   display: flex;
   justify-content: left;
-  align-items: center;
+  align-items: top;
   gap: 20px;
 }
 
@@ -435,7 +443,7 @@ body {
   width: 100%;
   justify-content: center;
   align-items: flex-start;
-  gap: 20px;
+  gap: 40px;
   flex-wrap: wrap;
 }
 
@@ -444,22 +452,29 @@ body {
   border-radius: 0.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
-  margin-bottom: 1rem;
   width: 300px;
   height: 400px;
   cursor: pointer;
+  transition: transform 0.5s;
+}
+
+.past-event-card:hover {
+  transform: rotate(5deg);
 }
 
 .popup-image {
-  width: 400px;
-  height: 300px;
+  width: 350px;
+  height: 500px;
   border-radius: 10px;
   object-fit: cover;
   border: 4px solid white;
+  background-color: #666;
 }
 
 .popup-card-details {
-  height: 290px;
+  width: 100%;
+  height: auto;
+  max-height: 500px;
   overflow-y: auto;
   background-color: white;
   border-radius: 1rem;
@@ -467,25 +482,28 @@ body {
 }
 
 @media(max-width: 768px) {
+  .popup-card-details {
+    height: 100%;
+  }
+
   .past-event-card {
-    width: 250px;
+    width: 230px;
     height: 375px;
-    justify-content: center;
   }
 
   .event-image {
-    width: 250px;
-    height: 225px;
+    width: 230px;
+    height: 215px;
   }
 
   .popup-card {
     height: 80%;
     flex-direction: column;
+    align-items: center;
   }
 
   .popup-image {
     width: 250px;
-    height: 225px;
   }
 }
 
@@ -515,6 +533,90 @@ body {
 
 .about {
   padding: 5rem 0;
+}
+
+.about-button-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 0 100px 0;
+}
+
+.members-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.members-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  width: 300px;
+  height: 330px;
+  transition: transform 0.5s;
+}
+
+.members-card:hover {
+  transform: rotate(5deg);
+}
+
+.members-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.members-image {
+  width: 300px;
+  height: 250px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  transition: transform 0.5s;
+  background-color: #666;
+}
+
+.members-image:hover {
+  transform: scale(1.05);
+}
+
+.members-details {
+  text-align: center;
+}
+
+.members-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.members-info {
+  color: #666;
+  margin: 0;
+}
+
+@media(max-width: 768px) {
+  .members-card {
+    width: 230px;
+    height: auto;
+  }
+
+  .members-image {
+    width: 230px;
+    height: 215px;
+  }
+}
+
+.title {
+  text-align: center;
 }
 
 /* Donor Registration */
