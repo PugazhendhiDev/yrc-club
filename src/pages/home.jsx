@@ -249,11 +249,22 @@ function HomePage() {
                 <li>Serve the community through service-oriented programs</li>
                 <li>Encourage youth participation in social causes</li>
               </ul>
-
-              <div className="about-button-wrapper">
-                <Link className="about-button" to="/our-team">
-                  Our Team <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
-                </Link>
+              <h1 className="section-title">Our Team</h1>
+              <div className="members-container">
+                {
+                  coreMembers.map((value, index) => (
+                    <div key={index} className="members-card">
+                      <div className="members-details-wrapper">
+                        <img className="members-image" src={value.Photo} />
+                        <div className="members-details">
+                          <h4 className="members-name">{value.Name}</h4>
+                          <p className="members-info">{value.Position}</p>
+                          <p className="members-info">{value.Year} {value.Department}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                }
               </div>
             </>
           )}

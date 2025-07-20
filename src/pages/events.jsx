@@ -1,7 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import {
-  XCircleIcon
-} from "lucide-react";
 import Papa from "papaparse";
 import Select from "react-dropdown-select";
 import { extractColors } from "extract-colors";
@@ -91,7 +88,6 @@ function EventsPage() {
 
   useEffect(() => {
     if (popup.isEnabled) {
-      document.body.style.overflow = "hidden";
       async function handleExtractColor() {
         try {
           const colors = await extractColors(pastEvents[selectedOption][popup.event].Image_link);
@@ -105,14 +101,7 @@ function EventsPage() {
       }
 
       handleExtractColor();
-    } else {
-      document.body.style.overflow = "";
-      document.body.style.backgroundColor = "";
     }
-
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [popup.isEnabled]);
 
   return (
@@ -139,14 +128,32 @@ function EventsPage() {
                   <h4 className="year-title">{selectedOption}</h4>
                   <div className="past-event-list">
                     {pastEvents[selectedOption].map((event, index) => (
-                      <div key={index} className="past-event-card" onClick={() => triggerPopup({ isEnabled: true, event: index })}>
-                        <div className="past-event-header">
-                          <img className="event-image" src={event.Image_link} />
-                          <div className="event-card-details">
-                            <h4 className="event-title">{event.Title.length < 50 ? event.Title : event.Title.slice(0, 50) + "..."}</h4>
-                            <p className="event-date">{event.Date}</p>
+                      <div key={index} className="past-event-card" onClick={() => triggerPopup({ isEnabled: popup.event == index ? !popup.isEnabled : true, event: index })}>
+                        {popup.isEnabled && popup.event == index ? (
+                          <div className="past-event-header">
+                            <div className="event-card-details">
+                              <div className="popup-card-details">
+                                <img className="popup-image" src={event.Image_link} />
+                                <h4 className="event-title title">{event.Title}</h4>
+                                <p className="event-date">{event.Date}</p>
+                                <p className="event-description">
+                                  {event.Description}
+                                </p>
+                                {event.Impact && (
+                                  <div className="impact-badge">{event.Impact}</div>
+                                )}
+                              </div>
+                            </div>
                           </div>
-                        </div>
+                        ) : (
+                          <div className="past-event-header">
+                            <img className="event-image" src={event.Image_link} />
+                            <div className="event-card-details">
+                              <h4 className="event-title">{event.Title.length < 50 ? event.Title : event.Title.slice(0, 50) + "..."}</h4>
+                              <p className="event-date">{event.Date}</p>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -156,23 +163,6 @@ function EventsPage() {
           </div>
         </div>
       </section>
-
-      {popup.isEnabled && <div className="popup" onClick={() => triggerPopup({ isEnabled: false, event: null })}>
-        <div className="popup-close" onClick={() => triggerPopup({ isEnabled: false, event: null })}><XCircleIcon size={40} /></div>
-        <div className="popup-card" ref={popupCardRef} onClick={(e) => e.stopPropagation()}>
-          <img className="popup-image" src={pastEvents[selectedOption][popup.event].Image_link} />
-          <div className="popup-card-details">
-            <h4 className="event-title title">{pastEvents[selectedOption][popup.event].Title}</h4>
-            <p className="event-date">{pastEvents[selectedOption][popup.event].Date}</p>
-            <p className="event-description">
-              {pastEvents[selectedOption][popup.event].Description}
-            </p>
-            {pastEvents[selectedOption][popup.event].Impact && (
-              <div className="impact-badge">{pastEvents[selectedOption][popup.event].Impact}</div>
-            )}
-          </div>
-        </div>
-      </div>}
     </>
   );
 }
