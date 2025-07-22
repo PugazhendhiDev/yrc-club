@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Papa from "papaparse";
 import Select from "react-dropdown-select";
 import { extractColors } from "extract-colors";
+import { ArrowRight } from "lucide-react";
 
 function EventsPage() {
   const [pastYear, setPastYear] = useState([]);
@@ -90,7 +91,7 @@ function EventsPage() {
     if (popup.isEnabled) {
       async function handleExtractColor() {
         try {
-          const colors = await extractColors(pastEvents[selectedOption][popup.event].Image_link);
+          const colors = await extractColors(pastEvents[selectedOption][popup.event].Image_Link);
           const maxAreaColor = colors.reduce((max, curr) => curr.area > max.area ? curr : max, colors[0]);
           if (popupCardRef.current) {
             popupCardRef.current.style.backgroundColor = maxAreaColor.hex;
@@ -133,12 +134,15 @@ function EventsPage() {
                           <div className="past-event-header">
                             <div className="event-card-details">
                               <div className="popup-card-details">
-                                <img className="popup-image" src={event.Image_link} />
                                 <h4 className="event-title title">{event.Title}</h4>
                                 <p className="event-date">{event.Date}</p>
                                 <p className="event-description">
                                   {event.Description}
                                 </p>
+                                {event.Pdf_Link && (<a className="button" href={event.Pdf_Link} onClick={(e) => e.stopPropagation()}>
+                                  Download PDF{" "}
+                                  <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
+                                </a>)}
                                 {event.Impact && (
                                   <div className="impact-badge">{event.Impact}</div>
                                 )}
@@ -147,7 +151,7 @@ function EventsPage() {
                           </div>
                         ) : (
                           <div className="past-event-header">
-                            <img className="event-image" src={event.Image_link} />
+                            <img className="event-image" src={event.Image_Link} />
                             <div className="event-card-details">
                               <h4 className="event-title">{event.Title.length < 40 ? event.Title : event.Title.slice(0, 40) + "..."}</h4>
                               <p className="event-date">{event.Date}</p>
