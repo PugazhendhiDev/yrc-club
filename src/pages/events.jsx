@@ -149,7 +149,7 @@ function EventsPage() {
                           <div className="past-event-header">
                             <img className="event-image" src={event.Image_link} />
                             <div className="event-card-details">
-                              <h4 className="event-title">{event.Title.length < 50 ? event.Title : event.Title.slice(0, 50) + "..."}</h4>
+                              <h4 className="event-title">{event.Title.length < 40 ? event.Title : event.Title.slice(0, 40) + "..."}</h4>
                               <p className="event-date">{event.Date}</p>
                             </div>
                           </div>

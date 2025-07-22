@@ -12,6 +12,9 @@ import {
   Instagram,
 } from "lucide-react";
 import Papa from "papaparse";
+import Select from "react-dropdown-select";
+import { ToastContainer, toast } from 'react-toastify';
+import { HashLoader } from "react-spinners";
 import bgImage from "../assets/bgImage.avif";
 import ritLogo from "../assets/ritLogo.png";
 import { Link } from "react-router";
@@ -20,6 +23,41 @@ function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [coreMembers, setCoreMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    regno: "",
+    dept: "",
+    year: "",
+    bloodGroup: "",
+    age: "",
+    weight: "",
+    lastDonatedDate: "",
+    address: "",
+    hasDonatedBefore: false,
+  });
+
+  const [isSubmit, setIsSubmit] = useState(false);
+
+  const yearOptions = [
+    { id: "I", name: "I" },
+    { id: "II", name: "II" },
+    { id: "III", name: "III" },
+    { id: "IV", name: "IV" },
+  ];
+
+  const bloodGroupOptions = [
+    { id: "A+", name: "A+" },
+    { id: "A-", name: "A-" },
+    { id: "B+", name: "B+" },
+    { id: "B-", name: "B-" },
+    { id: "AB+", name: "AB+" },
+    { id: "AB-", name: "AB-" },
+    { id: "O+", name: "O+" },
+    { id: "O-", name: "O-" },
+  ];
 
   const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENTS;
 
@@ -82,8 +120,94 @@ function HomePage() {
     }
   }, []);
 
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked : value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (parseInt(formData.age) < 18) {
+      toast.error("You must be at least 18 years old to register.");
+      return;
+    }
+
+    if (formData.phone.length !== 10 || !/^\d{10}$/.test(formData.phone)) {
+      toast.error("Phone number must be exactly 10 digits.");
+      return;
+    }
+
+    if (!emailRegex.test(formData.email)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    if (!formData.year) {
+      toast.error("Please select your year.");
+      return;
+    }
+
+    if (!formData.bloodGroup) {
+      toast.error("Please select your blood group.");
+      return;
+    }
+
+    if (formData.hasDonatedBefore && !formData.lastDonatedDate) {
+      toast.error("Please provide your last donated date.");
+      return;
+    }
+
+    try {
+      setIsSubmit(true);
+      const formBody = new URLSearchParams(formData).toString();
+
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbyDMz4ekki4ENiJkJblfngjFZiIsNnWbe11ucnKJkoffvaaTKvhK-lzi39xoqgRSagXKg/exec",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: formBody,
+        }
+      );
+
+      if (response.ok) {
+        toast.success("Registration submitted successfully!");
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          regno: "",
+          dept: "",
+          year: "",
+          bloodGroup: "",
+          age: "",
+          weight: "",
+          lastDonatedDate: "",
+          address: "",
+          hasDonatedBefore: false,
+        });
+        setIsSubmit(false);
+      } else {
+        toast.error("Failed to submit. Please try again later.");
+        setIsSubmit(false);
+      }
+    } catch (error) {
+      toast.error("Error submitting form:", error);
+      setIsSubmit(false);
+    }
+  };
+
   return (
     <div>
+      <ToastContainer />
       {/* Hero Section */}
       <header className="hero">
         <div className="hero-image">
@@ -215,17 +339,80 @@ function HomePage() {
             <div className="donor-header">
               <h2 className="section-title">Become a Blood Donor</h2>
             </div>
-            <div className="donor-form">
-              <iframe
-                className="donor-form-iframe"
-                src={import.meta.env.VITE_DONOR_FORM}
-                frameBorder="0"
-                marginHeight="0"
-                marginWidth="0"
-              >
-                Loading…
-              </iframe>
-            </div>
+            <form className="donor-form" onSubmit={handleSubmit}>
+              <label>Name</label>
+              <input className="input" type="text" name="name" placeholder="Enter your name" value={formData.name} required onChange={handleChange} />
+
+              <label>Email</label>
+              <input className="input" type="email" name="email" placeholder="Enter your email" value={formData.email} required onChange={handleChange} />
+
+              <label>Phone Number</label>
+              <input className="input" type="tel" name="phone" placeholder="Enter your phone number" value={formData.phone} required onChange={handleChange} />
+
+              <label>Register Number</label>
+              <input className="input" type="text" name="regno" placeholder="Enter your register number" value={formData.regno} required onChange={handleChange} />
+
+              <label>Department</label>
+              <input className="input" type="text" name="dept" placeholder="Enter your department" value={formData.dept} required onChange={handleChange} />
+
+              <label>Year</label>
+              <Select
+                style={{
+                  padding: "5px",
+                  borderRadius: "10px",
+                  border: "2px solid #fee2e2"
+                }}
+                options={yearOptions}
+                labelField="name"
+                valueField="id"
+                values={formData.year ? [{ id: formData.year, name: formData.year }] : []}
+                placeholder="Select your year"
+                onChange={(values) => {
+                  setFormData({ ...formData, year: values[0]?.id || "" });
+                }}
+              />
+
+              <label>Blood Group</label>
+              <Select
+                style={{
+                  padding: "5px",
+                  borderRadius: "10px",
+                  border: "2px solid #fee2e2"
+                }}
+                options={bloodGroupOptions}
+                labelField="name"
+                valueField="id"
+                values={formData.bloodGroup ? [{ id: formData.bloodGroup, name: formData.bloodGroup }] : []}
+                placeholder="Select your blood group"
+                onChange={(values) => {
+                  setFormData({ ...formData, bloodGroup: values[0]?.id || "" });
+                }}
+              />
+
+              <label>Age</label>
+              <input className="input" type="number" name="age" placeholder="Enter your age" value={formData.age} required onChange={handleChange} />
+
+              <label>Weight (kg)</label>
+              <input className="input" type="number" name="weight" placeholder="Enter your weight" value={formData.weight} required onChange={handleChange} />
+
+              <label>
+                <input type="checkbox" name="hasDonatedBefore" checked={formData.hasDonatedBefore} onChange={handleChange} />
+                Have you donated blood before?
+              </label>
+
+              {formData.hasDonatedBefore && (
+                <>
+                  <label>Last Donated Date</label>
+                  <input className="input" type="date" name="lastDonatedDate" value={formData.lastDonatedDate} max={new Date().toISOString().split("T")[0]} required onChange={handleChange} />
+                </>
+              )}
+
+              <label>Address</label>
+              <input className="input" type="text" name="address" placeholder="Enter your address" value={formData.address} required onChange={handleChange} />
+
+              <button className={isSubmit ? "submit-button disabled" : "submit-button"} type="submit" disabled={isSubmit}>{isSubmit ? <HashLoader size={15} color="#fff" /> : "Submit Registration"}</button>
+            </form>
+
           </div>
         </div>
       </section>
