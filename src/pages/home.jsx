@@ -23,6 +23,7 @@ function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [coreMembers, setCoreMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -205,33 +206,46 @@ function HomePage() {
     }
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY >= 100) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div>
       <ToastContainer />
+
+      <nav className="nav">
+        <div className={isScrolled ? "nav-content nav-content-bg" : "nav-content"}>
+          <div className="nav-brand">
+            <a className="nav-brand-text" href="/">
+              <img src={ritLogo} />
+            </a>
+          </div>
+          <div className="nav-links">
+            <a href="#about">About</a>
+            <Link to="/events">Events</Link>
+            <a href="#donor">Become a Donor</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </nav>
+
       {/* Hero Section */}
       <header className="hero">
         <div className="hero-image">
           <img src={bgImage} alt="Volunteers helping" />
           <div className="hero-overlay"></div>
         </div>
-
-        <nav className="nav">
-          <div className="container">
-            <div className="nav-content">
-              <div className="nav-brand">
-                <div className="nav-brand-text">
-                  <img src={ritLogo} />
-                </div>
-              </div>
-              <div className="nav-links">
-                <a href="#about">About</a>
-                <Link to="/events">Events</Link>
-                <a href="#donor">Become a Donor</a>
-                <a href="#contact">Contact</a>
-              </div>
-            </div>
-          </div>
-        </nav>
 
         <div className="container">
           <div className="hero-content">

@@ -140,7 +140,7 @@ function EventsPage() {
                                   {event.Description}
                                 </p>
                                 {event.Pdf_Link && (<a className="button" href={event.Pdf_Link} onClick={(e) => e.stopPropagation()}>
-                                  Download PDF{" "}
+                                  View PDF{" "}
                                   <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
                                 </a>)}
                                 {event.Impact && (
