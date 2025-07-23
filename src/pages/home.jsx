@@ -10,6 +10,8 @@ import {
   Heart as HeartIcon,
   AlertCircle,
   Instagram,
+  Menu,
+  X
 } from "lucide-react";
 import Papa from "papaparse";
 import Select from "react-dropdown-select";
@@ -24,6 +26,7 @@ function HomePage() {
   const [coreMembers, setCoreMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuClicked, setIsMenuClicked] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -220,6 +223,15 @@ function HomePage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isMenuClicked) {
+      document.body.style.overflow = "hidden";
+    }
+    else {
+      document.body.style.overflow = "auto";
+    }
+  }, [isMenuClicked]);
+
   return (
     <div>
       <ToastContainer />
@@ -237,8 +249,19 @@ function HomePage() {
             <a href="#donor">Become a Donor</a>
             <a href="#contact">Contact</a>
           </div>
+          {!isMenuClicked ?
+            <Menu className="menu-btn" color="white" onClick={() => setIsMenuClicked(true)} /> :
+            <X className="menu-btn" color="white" onClick={() => setIsMenuClicked(false)} />}
         </div>
       </nav>
+      {isMenuClicked && (<div className="nav-links-mobile-wrapper">
+        <div className="nav-links-mobile">
+          <a href="#about" onClick={() => setIsMenuClicked(false)}>About</a>
+          <Link to="/events" onClick={() => setIsMenuClicked(false)}>Events</Link>
+          <a href="#donor" onClick={() => setIsMenuClicked(false)}>Become a Donor</a>
+          <a href="#contact" onClick={() => setIsMenuClicked(false)}>Contact</a>
+        </div>
+      </div>)}
 
       {/* Hero Section */}
       <header className="hero">
@@ -320,31 +343,33 @@ function HomePage() {
       </div>
 
       {/* Events Section */}
-      {upcomingEvents.length > 0 && (
-        <section id="events" className="events">
-          <div className="container">
-            <h2 className="section-title">Upcoming Events</h2>
+      {
+        upcomingEvents.length > 0 && (
+          <section id="events" className="events">
+            <div className="container">
+              <h2 className="section-title">Upcoming Events</h2>
 
-            {/* Upcoming Events */}
-            <div className="upcoming-events">
-              <div className="event-list">
-                {upcomingEvents.map((event, index) => (
-                  <div key={index} className="event-card">
-                    <div className="event-header">
-                      <Calendar size={24} className="event-icon" />
-                      <div className="event-info">
-                        <h4>{event.Title}</h4>
-                        <p className="event-date">{event.Date}</p>
-                        <p className="event-description">{event.Description}</p>
+              {/* Upcoming Events */}
+              <div className="upcoming-events">
+                <div className="event-list">
+                  {upcomingEvents.map((event, index) => (
+                    <div key={index} className="event-card">
+                      <div className="event-header">
+                        <Calendar size={24} className="event-icon" />
+                        <div className="event-info">
+                          <h4>{event.Title}</h4>
+                          <p className="event-date">{event.Date}</p>
+                          <p className="event-description">{event.Description}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )
+      }
 
       {/* Blood Donor Registration */}
       <section id="donor" className="donor-section">
@@ -534,7 +559,7 @@ function HomePage() {
           </p>
         </div>
       </footer>
-    </div>
+    </div >
   );
 }
 
