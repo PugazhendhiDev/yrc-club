@@ -168,7 +168,8 @@ body {
   }
 }
 
-.nav-links a, .nav-links-mobile a {
+.nav-links a,
+.nav-links-mobile a {
   color: white;
   text-decoration: none;
   font-size: 1.25rem;
@@ -176,7 +177,8 @@ body {
   transition: color 0.2s;
 }
 
-.nav-links a:hover, .nav-links-mobile a:hover {
+.nav-links a:hover,
+.nav-links-mobile a:hover {
   color: #fecaca;
 }
 
@@ -350,6 +352,14 @@ body {
   justify-content: center;
   align-items: center;
   padding: 0 0 10px 0;
+}
+
+.event-selector {
+  position: sticky;
+  top: 0px;
+  z-index: 999;
+  background-color: white;
+  padding: 10px;
 }
 
 .event-button-wrapper {
@@ -666,7 +676,7 @@ a {
 }
 
 .donor-form-container {
-  max-width: 32rem;
+  max-width: 42rem;
   margin: 0 auto;
 }
 
@@ -686,9 +696,31 @@ a {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  max-width: 900px;
+  margin: auto;
 }
 
-.donor-form .input {
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.flex-col {
+  flex: 1;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media screen and (min-width: 768px) {
+  .flex-col {
+    min-width: 45%;
+  }
+}
+
+.input {
   padding: 10px;
   border-radius: 10px;
   border: 2px solid #fee2e2;

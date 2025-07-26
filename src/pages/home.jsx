@@ -23,8 +23,6 @@ import { Link } from "react-router";
 
 function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
-  const [coreMembers, setCoreMembers] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuClicked, setIsMenuClicked] = useState(false);
 
@@ -65,8 +63,6 @@ function HomePage() {
 
   const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENTS;
 
-  const coreMembersList = import.meta.env.VITE_CORE_MEMBERS_LIST;
-
   useEffect(() => {
     if (sessionStorage.getItem("upcoming_events")) {
       const data = sessionStorage.getItem("upcoming_events");
@@ -83,35 +79,6 @@ function HomePage() {
               const reversedEvents = results.data.reverse();
               setUpcomingEvents(reversedEvents);
               sessionStorage.setItem("upcoming_events", JSON.stringify(reversedEvents));
-            },
-            error: (err) => {
-              console.error("Error parsing CSV", err);
-            },
-          });
-        })
-        .catch((error) => {
-          console.error("Error fetching CSV", error);
-        });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (sessionStorage.getItem("core_members")) {
-      const data = sessionStorage.getItem("core_members");
-      setCoreMembers(JSON.parse(data));
-      setLoading(false);
-    }
-    else {
-      fetch(coreMembersList)
-        .then((response) => response.text())
-        .then((csvText) => {
-          Papa.parse(csvText, {
-            header: true,
-            skipEmptyLines: true,
-            complete: (results) => {
-              setCoreMembers(results.data);
-              sessionStorage.setItem("core_members", JSON.stringify(results.data));
-              setLoading(false);
             },
             error: (err) => {
               console.error("Error parsing CSV", err);
@@ -245,6 +212,7 @@ function HomePage() {
           </div>
           <div className="nav-links">
             <a href="#about">About</a>
+            <Link to="/our-team">Our Team</Link>
             <Link to="/events">Events</Link>
             <a href="#donor">Become a Donor</a>
             <a href="#contact">Contact</a>
@@ -257,6 +225,7 @@ function HomePage() {
       {isMenuClicked && (<div className="nav-links-mobile-wrapper">
         <div className="nav-links-mobile">
           <a href="#about" onClick={() => setIsMenuClicked(false)}>About</a>
+          <Link to="/our-team">Our Team</Link>
           <Link to="/events" onClick={() => setIsMenuClicked(false)}>Events</Link>
           <a href="#donor" onClick={() => setIsMenuClicked(false)}>Become a Donor</a>
           <a href="#contact" onClick={() => setIsMenuClicked(false)}>Contact</a>
@@ -379,76 +348,81 @@ function HomePage() {
               <h2 className="section-title">Become a Blood Donor</h2>
             </div>
             <form className="donor-form" onSubmit={handleSubmit}>
-              <label>Name</label>
-              <input className="input" type="text" name="name" placeholder="Enter your name" value={formData.name} required onChange={handleChange} />
+              <div className="flex-row">
+                <div className="flex-col">
+                  <label>Name</label>
+                  <input className="input" type="text" name="name" placeholder="Enter your name" value={formData.name} required onChange={handleChange} />
 
-              <label>Email</label>
-              <input className="input" type="email" name="email" placeholder="Enter your email" value={formData.email} required onChange={handleChange} />
+                  <label>Email</label>
+                  <input className="input" type="email" name="email" placeholder="Enter your email" value={formData.email} required onChange={handleChange} />
 
-              <label>Phone Number</label>
-              <input className="input" type="tel" name="phone" placeholder="Enter your phone number" value={formData.phone} required onChange={handleChange} />
+                  <label>Phone Number</label>
+                  <input className="input" type="tel" name="phone" placeholder="Enter your phone number" value={formData.phone} required onChange={handleChange} />
 
-              <label>Register Number</label>
-              <input className="input" type="text" name="regno" placeholder="Enter your register number" value={formData.regno} required onChange={handleChange} />
+                  <label>Register Number</label>
+                  <input className="input" type="text" name="regno" placeholder="Enter your register number" value={formData.regno} required onChange={handleChange} />
 
-              <label>Department</label>
-              <input className="input" type="text" name="dept" placeholder="Enter your department" value={formData.dept} required onChange={handleChange} />
+                  <label>Department</label>
+                  <input className="input" type="text" name="dept" placeholder="Enter your department" value={formData.dept} required onChange={handleChange} />
 
-              <label>Year</label>
-              <Select
-                style={{
-                  padding: "5px",
-                  borderRadius: "10px",
-                  border: "2px solid #fee2e2"
-                }}
-                options={yearOptions}
-                labelField="name"
-                valueField="id"
-                values={formData.year ? [{ id: formData.year, name: formData.year }] : []}
-                placeholder="Select your year"
-                onChange={(values) => {
-                  setFormData({ ...formData, year: values[0]?.id || "" });
-                }}
-              />
+                  <label>Year</label>
+                  <Select
+                    style={{
+                      padding: "5px",
+                      borderRadius: "10px",
+                      border: "2px solid #fee2e2"
+                    }}
+                    options={yearOptions}
+                    labelField="name"
+                    valueField="id"
+                    values={formData.year ? [{ id: formData.year, name: formData.year }] : []}
+                    placeholder="Select your year"
+                    onChange={(values) => {
+                      setFormData({ ...formData, year: values[0]?.id || "" });
+                    }}
+                  />
+                </div>
 
-              <label>Blood Group</label>
-              <Select
-                style={{
-                  padding: "5px",
-                  borderRadius: "10px",
-                  border: "2px solid #fee2e2"
-                }}
-                options={bloodGroupOptions}
-                labelField="name"
-                valueField="id"
-                values={formData.bloodGroup ? [{ id: formData.bloodGroup, name: formData.bloodGroup }] : []}
-                placeholder="Select your blood group"
-                onChange={(values) => {
-                  setFormData({ ...formData, bloodGroup: values[0]?.id || "" });
-                }}
-              />
+                <div className="flex-col">
+                  <label>Blood Group</label>
+                  <Select
+                    style={{
+                      padding: "5px",
+                      borderRadius: "10px",
+                      border: "2px solid #fee2e2"
+                    }}
+                    options={bloodGroupOptions}
+                    labelField="name"
+                    valueField="id"
+                    values={formData.bloodGroup ? [{ id: formData.bloodGroup, name: formData.bloodGroup }] : []}
+                    placeholder="Select your blood group"
+                    onChange={(values) => {
+                      setFormData({ ...formData, bloodGroup: values[0]?.id || "" });
+                    }}
+                  />
 
-              <label>Age</label>
-              <input className="input" type="number" name="age" placeholder="Enter your age" value={formData.age} required onChange={handleChange} />
+                  <label>Age</label>
+                  <input className="input" type="number" name="age" placeholder="Enter your age" value={formData.age} required onChange={handleChange} />
 
-              <label>Weight (kg)</label>
-              <input className="input" type="number" name="weight" placeholder="Enter your weight" value={formData.weight} required onChange={handleChange} />
+                  <label>Weight (kg)</label>
+                  <input className="input" type="number" name="weight" placeholder="Enter your weight" value={formData.weight} required onChange={handleChange} />
 
-              <label>
-                <input type="checkbox" name="hasDonatedBefore" checked={formData.hasDonatedBefore} onChange={handleChange} />
-                Have you donated blood before?
-              </label>
+                  <label>
+                    <input type="checkbox" name="hasDonatedBefore" checked={formData.hasDonatedBefore} onChange={handleChange} />
+                    Have you donated blood before?
+                  </label>
 
-              {formData.hasDonatedBefore && (
-                <>
-                  <label>Last Donated Date</label>
-                  <input className="input" type="date" name="lastDonatedDate" value={formData.lastDonatedDate} max={new Date().toISOString().split("T")[0]} required onChange={handleChange} />
-                </>
-              )}
+                  {formData.hasDonatedBefore && (
+                    <>
+                      <label>Last Donated Date</label>
+                      <input className="input" type="date" name="lastDonatedDate" value={formData.lastDonatedDate} max={new Date().toISOString().split("T")[0]} required onChange={handleChange} />
+                    </>
+                  )}
 
-              <label>Address</label>
-              <input className="input" type="text" name="address" placeholder="Enter your address" value={formData.address} required onChange={handleChange} />
-
+                  <label>Address</label>
+                  <input className="input" type="text" name="address" placeholder="Enter your address" value={formData.address} required onChange={handleChange} />
+                </div>
+              </div>
               <button className={isSubmit ? "submit-button disabled" : "submit-button"} type="submit" disabled={isSubmit}>{isSubmit ? <HashLoader size={15} color="#fff" /> : "Submit Registration"}</button>
             </form>
 
@@ -460,40 +434,17 @@ function HomePage() {
       <section id="about" className="about">
         <div className="container">
           <h2 className="section-title">About Us</h2>
-          {loading ? (
-            <p>Loading...</p>
-          ) : (
-            <>
-              <h2 className="section-title">Welcome to the Youth Red Cross Club (YRC)</h2>
-              <p>The Youth Red Cross is a voluntary humanitarian organization dedicated to fostering health, safety, service, and social responsibility among youth. Rooted in the core principles of the Red Cross—humanity, impartiality, neutrality, independence, voluntary service, unity, and universality—our club empowers students to lead with empathy, serve their communities, and respond effectively in times of need.</p>
-              <p>At our institution, the YRC serves as a welfare-driven club that nurtures leadership, compassion, and awareness among students through a variety of educational, social, and wellness-based initiatives. Through hands-on experiences, workshops, and outreach programs, we build a culture of care and civic responsibility.</p>
-              <h2>What We Do:</h2>
-              <ul>
-                <li>Promote health and hygiene awareness</li>
-                <li>Organize emergency and disaster preparedness training</li>
-                <li>Foster leadership and team-building skills</li>
-                <li>Serve the community through service-oriented programs</li>
-                <li>Encourage youth participation in social causes</li>
-              </ul>
-              <h1 className="section-title">Our Team</h1>
-              <div className="members-container">
-                {
-                  coreMembers.map((value, index) => (
-                    <div key={index} className="members-card">
-                      <div className="members-details-wrapper">
-                        <img className="members-image" src={value.Photo} />
-                        <div className="members-details">
-                          <h4 className="members-name">{value.Name}</h4>
-                          <p className="members-info">{value.Position}</p>
-                          <p className="members-info">{value.Year} {value.Department}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                }
-              </div>
-            </>
-          )}
+          <h2 className="section-title">Welcome to the Youth Red Cross Club (YRC)</h2>
+          <p>The Youth Red Cross is a voluntary humanitarian organization dedicated to fostering health, safety, service, and social responsibility among youth. Rooted in the core principles of the Red Cross—humanity, impartiality, neutrality, independence, voluntary service, unity, and universality—our club empowers students to lead with empathy, serve their communities, and respond effectively in times of need.</p>
+          <p>At our institution, the YRC serves as a welfare-driven club that nurtures leadership, compassion, and awareness among students through a variety of educational, social, and wellness-based initiatives. Through hands-on experiences, workshops, and outreach programs, we build a culture of care and civic responsibility.</p>
+          <h2>What We Do:</h2>
+          <ul>
+            <li>Promote health and hygiene awareness</li>
+            <li>Organize emergency and disaster preparedness training</li>
+            <li>Foster leadership and team-building skills</li>
+            <li>Serve the community through service-oriented programs</li>
+            <li>Encourage youth participation in social causes</li>
+          </ul>
         </div>
       </section>
 

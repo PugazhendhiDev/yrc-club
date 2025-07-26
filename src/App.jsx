@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router";
 import { HashLoader } from "react-spinners";
 import HomePage from "./pages/home";
 import EventsPage from "./pages/events";
+import OurTeam from "./pages/ourTeam";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -25,7 +26,8 @@ function App() {
   }
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/" index element={<HomePage />} />
+      <Route path="/our-team" element={<OurTeam />} />
       <Route path="/events" element={<EventsPage />} />
     </Routes>
   );

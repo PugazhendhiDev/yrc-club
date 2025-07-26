@@ -111,7 +111,7 @@ function EventsPage() {
         <div className="container">
           <h2 className="section-title">Our Events</h2>
           <div className="past-events">
-            <div className="wrapper">
+            <div className="wrapper event-selector">
               <label>Select an academic year: </label>
               <Select
                 style={{ width: "250px" }}
@@ -153,7 +153,7 @@ function EventsPage() {
                           <div className="past-event-header">
                             <img className="event-image" src={event.Image_Link} />
                             <div className="event-card-details">
-                              <h4 className="event-title">{event.Title.length < 40 ? event.Title : event.Title.slice(0, 40) + "..."}</h4>
+                              <h4 className="event-title">{event.Title.length < 30 ? event.Title : event.Title.slice(0, 30) + "..."}</h4>
                               <p className="event-date">{event.Date}</p>
                             </div>
                           </div>
