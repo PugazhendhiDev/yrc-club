@@ -193,11 +193,22 @@ function HomePage() {
   useEffect(() => {
     if (isMenuClicked) {
       document.body.style.overflow = "hidden";
-    }
-    else {
+    } else {
       document.body.style.overflow = "auto";
     }
   }, [isMenuClicked]);
+
+  useEffect(() => {
+    const handleMenu = () => {
+      if (window.innerWidth >= 768) {
+        setIsMenuClicked(false);
+      }
+    };
+
+    window.addEventListener("resize", handleMenu);
+
+    return () => window.removeEventListener("resize", handleMenu);
+  }, []);
 
   return (
     <div>
@@ -222,7 +233,7 @@ function HomePage() {
             <X className="menu-btn" color="white" onClick={() => setIsMenuClicked(false)} />}
         </div>
       </nav>
-      {isMenuClicked && (<div className="nav-links-mobile-wrapper">
+      {isMenuClicked && (<div id="nav-mobile" className="nav-links-mobile-wrapper">
         <div className="nav-links-mobile">
           <a href="#about" onClick={() => setIsMenuClicked(false)}>About</a>
           <Link to="/our-team">Our Team</Link>
