@@ -139,7 +139,7 @@ function HomePage() {
       const formBody = new URLSearchParams(formData).toString();
 
       const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbyDMz4ekki4ENiJkJblfngjFZiIsNnWbe11ucnKJkoffvaaTKvhK-lzi39xoqgRSagXKg/exec",
+        import.meta.env.VITE_UPCOMING_EVENTS,
         {
           method: "POST",
           headers: {
