@@ -139,7 +139,7 @@ function HomePage() {
       const formBody = new URLSearchParams(formData).toString();
 
       const response = await fetch(
-        import.meta.env.VITE_UPCOMING_EVENTS,
+        import.meta.env.VITE_DONOR_FORM,
         {
           method: "POST",
           headers: {
