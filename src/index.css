@@ -114,6 +114,7 @@ body {
 
 .nav-links {
   display: none;
+  cursor: pointer;
 }
 
 .menu-btn {
@@ -133,14 +134,15 @@ body {
   top: 120px;
   z-index: 999;
   width: 95%;
-  height: 80vh;
-  background-color: #7f1d1d;
+  background-color: white;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
   justify-content: space-evenly;
   align-items: center;
   border-radius: 10px;
+  padding: 10px 0;
+  border: 2px solid #7f1d1d;
 }
 
 @media (min-width: 768px) {
@@ -163,9 +165,16 @@ body {
   }
 }
 
-.nav-links a,
-.nav-links-mobile a {
+.nav-links a {
   color: white;
+  text-decoration: none;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  transition: color 0.2s;
+}
+
+.nav-links-mobile a {
+  color: #7f1d1d;
   text-decoration: none;
   font-size: 1.25rem;
   margin-right: 1rem;
@@ -175,6 +184,91 @@ body {
 .nav-links a:hover,
 .nav-links-mobile a:hover {
   color: #fecaca;
+}
+
+.nav-links .dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-links .dropdown-toggle {
+  cursor: pointer;
+  display: inline-block;
+  user-select: none;
+}
+
+.nav-links .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border-radius: 8px;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+  margin: 0;
+  z-index: 99;
+  list-style: none;
+}
+
+.nav-links .dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown span {
+  color: white;
+  text-decoration: none;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  transition: color 0.2s;
+}
+
+.dropdown-mobile span {
+  color: #7f1d1d;
+  text-decoration: none;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  transition: color 0.2s;
+}
+
+.nav-links .dropdown-menu li {
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-menu a {
+  color: #7f1d1d;
+}
+
+.dropdown-mobile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dropdown-toggle-mobile {
+  display: block;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dropdown-menu-mobile {
+  list-style: none;
+  margin: 0;
+  background-color: #fafafa;
+  border-radius: 6px;
+  box-shadow: inset 0 0 5px #eee;
+  width: 95%;
+}
+
+.dropdown-menu-mobile li {
+  padding: 0.5rem 0;
 }
 
 .link {
@@ -397,6 +491,8 @@ body {
 /* Events */
 .events {
   padding: 5rem 0;
+  background-color: #fee2e2;
+  height: 100%;
 }
 
 .upcoming-events {
@@ -574,6 +670,10 @@ a {
   border-radius: 0.375rem;
   font-size: 0.875rem;
   margin-bottom: 10px;
+}
+
+.our-team {
+  background-color: #fee2e2;
 }
 
 .about {

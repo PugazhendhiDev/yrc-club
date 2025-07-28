@@ -38,7 +38,7 @@ function OurTeam() {
     }, []);
     return (
         <>
-            <section id="about" className="about">
+            <section id="about" className="about our-team">
                 <div className="container">
                     <h1 className="section-title">Our Team</h1>
                     {loading ? (<div className="loader-container">

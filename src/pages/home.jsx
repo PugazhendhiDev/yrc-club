@@ -9,22 +9,17 @@ import {
   MapPin,
   Heart as HeartIcon,
   AlertCircle,
-  Instagram,
-  Menu,
-  X
+  Linkedin,
 } from "lucide-react";
 import Papa from "papaparse";
 import Select from "react-dropdown-select";
 import { ToastContainer, toast } from 'react-toastify';
 import { HashLoader } from "react-spinners";
 import bgImage from "../assets/bgImage.avif";
-import ritLogo from "../assets/ritLogo.png";
 import { Link } from "react-router";
 
 function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuClicked, setIsMenuClicked] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -177,74 +172,22 @@ function HomePage() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY >= 100) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+    const id = sessionStorage.getItem("scrollToId");
+    if (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+        sessionStorage.removeItem("scrollToId");
       }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    if (isMenuClicked) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
     }
-  }, [isMenuClicked]);
-
-  useEffect(() => {
-    const handleMenu = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuClicked(false);
-      }
-    };
-
-    window.addEventListener("resize", handleMenu);
-
-    return () => window.removeEventListener("resize", handleMenu);
   }, []);
 
   return (
     <div>
       <ToastContainer />
 
-      <nav className="nav">
-        <div className={isScrolled ? "nav-content nav-content-bg" : "nav-content"}>
-          <div className="nav-brand">
-            <a className="nav-brand-text" href="/">
-              <img src={ritLogo} />
-            </a>
-          </div>
-          <div className="nav-links">
-            <a href="#about">About</a>
-            <Link to="/our-team">Our Team</Link>
-            <Link to="/events">Events</Link>
-            <a href="#donor">Become a Donor</a>
-            <a href="#contact">Contact</a>
-          </div>
-          {!isMenuClicked ?
-            <Menu className="menu-btn" color="white" onClick={() => setIsMenuClicked(true)} /> :
-            <X className="menu-btn" color="white" onClick={() => setIsMenuClicked(false)} />}
-        </div>
-      </nav>
-      {isMenuClicked && (<div id="nav-mobile" className="nav-links-mobile-wrapper">
-        <div className="nav-links-mobile">
-          <a href="#about" onClick={() => setIsMenuClicked(false)}>About</a>
-          <Link to="/our-team">Our Team</Link>
-          <Link to="/events" onClick={() => setIsMenuClicked(false)}>Events</Link>
-          <a href="#donor" onClick={() => setIsMenuClicked(false)}>Become a Donor</a>
-          <a href="#contact" onClick={() => setIsMenuClicked(false)}>Contact</a>
-        </div>
-      </div>)}
-
       {/* Hero Section */}
-      <header className="hero">
+      <header id="home" className="hero">
         <div className="hero-image">
           <img src={bgImage} alt="Volunteers helping" />
           <div className="hero-overlay"></div>
@@ -494,10 +437,10 @@ function HomePage() {
             <div className="contact-item">
               <div>
                 <div className="contact-flex">
-                  <Instagram size={24} className="contact-icon" />
-                  <h3 className="contact-label">Instagram</h3>
+                  <Linkedin size={24} className="contact-icon" />
+                  <h3 className="contact-label">Linkedin</h3>
                 </div>
-                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="https://www.instagram.com/rit._.yrc/">Instagram/rit._.yrc</a></p>
+                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="https://www.linkedin.com/company/youth-red-cross-rit/">Youth Red Cross RIT</a></p>
               </div>
             </div>
           </div>
