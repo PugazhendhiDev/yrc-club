@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useLayoutEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Menu, X } from "lucide-react";
 import Papa from "papaparse";
@@ -8,7 +8,7 @@ function Navbar() {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const [isScrolled, setIsScrolled] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(location.pathname !== "/");
     const [isMenuClicked, setIsMenuClicked] = useState(false);
     const [pastEvents, setPastEvents] = useState({});
     const [loading, setLoading] = useState(true);
@@ -21,11 +21,12 @@ function Navbar() {
     // Scroll listener
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY >= 100);
+            setIsScrolled(location.pathname === "/" ? window.scrollY >= 100 ? true : false : true);
         };
+        handleScroll();
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [location.pathname]);
 
     // Disable body scroll on menu open
     useEffect(() => {

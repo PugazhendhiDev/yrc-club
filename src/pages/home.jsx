@@ -16,7 +16,6 @@ import Select from "react-dropdown-select";
 import { ToastContainer, toast } from 'react-toastify';
 import { HashLoader } from "react-spinners";
 import bgImage from "../assets/bgImage.avif";
-import { Link } from "react-router";
 
 function HomePage() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
@@ -183,7 +182,7 @@ function HomePage() {
   }, []);
 
   return (
-    <div>
+    <div id="scroll-to-top-anchor">
       <ToastContainer />
 
       {/* Hero Section */}
@@ -258,12 +257,6 @@ function HomePage() {
           </div>
         </div>
       </section>
-
-      <div className="event-button-wrapper">
-        <Link className="event-button" to="/events">
-          Our events <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
-        </Link>
-      </div>
 
       {/* Events Section */}
       {

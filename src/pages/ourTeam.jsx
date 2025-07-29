@@ -37,7 +37,7 @@ function OurTeam() {
         }
     }, []);
     return (
-        <>
+        <div id="scroll-to-top-anchor">
             <section id="about" className="about our-team">
                 <div className="container">
                     <h1 className="section-title">Our Team</h1>
@@ -53,7 +53,6 @@ function OurTeam() {
                                             <div className="members-details">
                                                 <h4 className="members-name">{value.Name}</h4>
                                                 <p className="members-info">{value.Position}</p>
-                                                <p className="members-info">{value.Year} {value.Department}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -63,7 +62,7 @@ function OurTeam() {
                         )}
                 </div>
             </section>
-        </>
+        </div>
     );
 }
 
