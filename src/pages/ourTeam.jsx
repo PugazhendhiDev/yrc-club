@@ -37,32 +37,37 @@ function OurTeam() {
         }
     }, []);
     return (
-        <div id="scroll-to-top-anchor">
-            <section id="about" className="about our-team">
-                <div className="container">
-                    <h1 className="section-title">Our Team</h1>
-                    {loading ? (<div className="loader-container">
-                        <HashLoader color="#fecaca" />
-                    </div>) :
-                        (<div className="members-container">
-                            {
-                                coreMembers.map((value, index) => (
-                                    <div key={index} className="members-card">
-                                        <div className="members-details-wrapper">
-                                            <img className="members-image" src={value.Photo} />
-                                            <div className="members-details">
-                                                <h4 className="members-name">{value.Name}</h4>
-                                                <p className="members-info">{value.Position}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))
-                            }
-                        </div>
-                        )}
+        <div className='flex flex-col gap-4 w-full min-h-screen h-full justify-start items-center pt-20 pb-10 px-4 md:px-10'>
+            <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
+                <h1 className="text-2xl text-red-500 font-bold text-center">Our Team</h1>
+            </div>
+
+            {loading ? <div className="flex justify-center w-full mt-10">
+                <HashLoader color="#ef4444" />
+            </div> :
+                (<div className="flex flex-wrap justify-center gap-6 w-full">
+                    {
+                        coreMembers.map((value, index) => (
+                            <div
+                                key={index}
+                                className="bg-white shadow-md rounded-xl overflow-hidden cursor-pointer transition-transform transform hover:scale-105 w-[300px] h-[400px]"
+                            >
+                                <img
+                                    src={value.Photo}
+                                    alt={value.Name}
+                                    className="w-full h-[80%] object-cover"
+                                />
+                                <div className="flex flex-col p-4 justify-center items-center">
+                                    <h1 className="text-lg text-red-500 font-bold">{value.Name}</h1>
+                                    <p className="text-gray-500">{value.Position}</p>
+                                </div>
+                            </div>
+                        ))
+                    }
                 </div>
-            </section>
-        </div>
+                )
+            }
+        </div >
     );
 }
 

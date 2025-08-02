@@ -1,134 +1,154 @@
-import React, { useEffect, useState, useRef } from "react";
-import { useParams } from "react-router";
+import React, { useState, useEffect } from "react";
 import Papa from "papaparse";
-import { extractColors } from "extract-colors";
+import Select from "react-dropdown-select";
+import { HashLoader } from "react-spinners";
 import { ArrowRight } from "lucide-react";
 
-function EventsPage() {
-  const { year } = useParams();
-  const [pastEvents, setPastEvents] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [popup, triggerPopup] = useState({ isEnabled: false, event: null });
-  const popupCardRef = useRef(null);
+function Events() {
+    const [pastYear, setPastYear] = useState([]);
+    const [pastEvents, setPastEvents] = useState({});
+    const [loading, setLoading] = useState(true);
+    const [selectedOption, setSelectedOption] = useState("");
+    const [popup, triggerPopup] = useState({ isEnabled: false, event: null });
 
-  const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
+    const pastEventLink = import.meta.env.VITE_PAST_EVENTS;
 
-  useEffect(() => {
-    if (sessionStorage.getItem("past_events")) {
-      const data = sessionStorage.getItem("past_events");
-      setPastEvents(JSON.parse(data));
-      setLoading(false);
-    } else {
-      fetch(pastEventLink)
-        .then((response) => response.text())
-        .then((csvText) => {
-          Papa.parse(csvText, {
-            header: true,
-            skipEmptyLines: true,
-            complete: (results) => {
-              const groupedEvents = {};
-              results.data.forEach((event) => {
-                if (!groupedEvents[event.Year]) {
-                  groupedEvents[event.Year] = [];
-                }
-                groupedEvents[event.Year].push(event);
-              });
+    useEffect(() => {
+        if (sessionStorage.getItem("past_events")) {
+            const data = sessionStorage.getItem("past_events");
+            setPastEvents(JSON.parse(data));
+            setLoading(false);
+        } else {
+            fetch(pastEventLink)
+                .then((response) => response.text())
+                .then((csvText) => {
+                    Papa.parse(csvText, {
+                        header: true,
+                        skipEmptyLines: true,
+                        complete: (results) => {
+                            const eventsData = results.data;
+                            const groupedEvents = {};
 
-              Object.keys(groupedEvents).forEach((year) => {
-                groupedEvents[year].reverse();
-              });
+                            eventsData.forEach((event) => {
+                                if (!groupedEvents[event.Year]) groupedEvents[event.Year] = [];
+                                groupedEvents[event.Year].push(event);
+                            });
 
-              const sortedYears = Object.keys(groupedEvents).sort((a, b) =>
-                b.localeCompare(a)
-              );
-              const sortedGrouped = {};
-              sortedYears.forEach((y) => (sortedGrouped[y] = groupedEvents[y]));
+                            Object.keys(groupedEvents).forEach((year) => {
+                                groupedEvents[year].reverse();
+                            });
 
-              setPastEvents(sortedGrouped);
-              sessionStorage.setItem("past_events", JSON.stringify(sortedGrouped));
-              setLoading(false);
-            },
-            error: (err) => {
-              console.error("Error parsing CSV", err);
-              setLoading(false);
-            },
-          });
-        })
-        .catch((error) => {
-          console.error("Error fetching CSV", error);
-          setLoading(false);
-        });
-    }
-  }, []);
+                            const sortedYears = Object.keys(groupedEvents).sort((a, b) =>
+                                b.localeCompare(a)
+                            );
 
-  return (
-    <div id="scroll-to-top-anchor">
-      <section id="events" className="events">
-        <div className="container">
-          <h2 className="section-title">Our Events</h2>
-          <div className="past-events">
-            {loading ? (
-              <p>Loading...</p>
-            ) : (
-              <>
-                <h4 className="year-title">{year}</h4>
-                <div className="past-event-list">
-                  {pastEvents[year]?.map((event, index) => (
-                    <div
-                      key={index}
-                      className="past-event-card"
-                      onClick={() =>
-                        triggerPopup({
-                          isEnabled: popup.event === index ? !popup.isEnabled : true,
-                          event: index,
-                        })
-                      }
-                    >
-                      {popup.isEnabled && popup.event === index ? (
-                        <div className="past-event-header">
-                          <div className="event-card-details">
-                            <div className="popup-card-details" ref={popupCardRef}>
-                              <h4 className="event-title title">{event.Title}</h4>
-                              <p className="event-date">{event.Date}</p>
-                              <p className="event-description">{event.Description}</p>
-                              {event.Pdf_Link && (
-                                <a
-                                  className="button"
-                                  href={event.Pdf_Link}
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  View PDF <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
-                                </a>
-                              )}
-                              {event.Impact && (
-                                <div className="impact-badge">{event.Impact}</div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="past-event-header">
-                          <img className="event-image" src={event.Image_Link} alt="Event" />
-                          <div className="event-card-details">
-                            <h4 className="event-title">
-                              {event.Title.length < 30
-                                ? event.Title
-                                : event.Title.slice(0, 30) + "..."}
-                            </h4>
-                            <p className="event-date">{event.Date}</p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                            const sortedGroupedEvents = {};
+                            sortedYears.forEach((year) => {
+                                sortedGroupedEvents[year] = groupedEvents[year];
+                            });
+
+                            setPastEvents(sortedGroupedEvents);
+                            sessionStorage.setItem("past_events", JSON.stringify(sortedGroupedEvents));
+                            setLoading(false);
+                        },
+                        error: (err) => {
+                            console.error("Error parsing CSV", err);
+                            setLoading(false);
+                        },
+                    });
+                })
+                .catch((error) => {
+                    console.error("Error fetching CSV", error);
+                    setLoading(false);
+                });
+        }
+    }, []);
+
+    useEffect(() => {
+        const years = Object.keys(pastEvents).sort((a, b) => b.localeCompare(a));
+        const formattedYears = years.map((year) => ({ id: year, name: year }));
+        setPastYear(formattedYears);
+    }, [pastEvents]);
+
+    const handleSelectChange = (values) => {
+        if (values.length > 0) {
+            setSelectedOption(values[0].id);
+            window.scrollTo(0, 0);
+        } else {
+            setSelectedOption("");
+        }
+    };
+
+    return (
+        <div className='flex flex-col gap-4 w-full min-h-screen h-full justify-start items-center pt-20 pb-10 px-4 md:px-10'>
+            <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
+                <h1 className="text-2xl text-red-500 font-bold text-center">Our Events</h1>
+            </div>
+
+            {loading ? <div className="flex justify-center w-full mt-10">
+                <HashLoader color="#ef4444" />
+            </div> :
+                <><div className="flex gap-4 flex-col sticky top-20 bg-neutral-100 bg-opacity-80 backdrop-blur-md border-2 border-gray-500 justify-evenly items-center py-4 w-full rounded-2xl z-10">
+                    <label className="text-lg font-medium">Academic Year:</label>
+                    <Select
+                        style={{ width: "250px" }}
+                        options={pastYear}
+                        labelField="name"
+                        valueField="id"
+                        onChange={handleSelectChange}
+                        values={selectedOption ? [{ id: selectedOption, name: selectedOption }] : []}
+                    />
                 </div>
-              </>
-            )}
-          </div>
+
+                    {selectedOption && (
+                        <div className="w-full">
+                            <div className="flex flex-wrap justify-center gap-6 w-full mt-10">
+                                {pastEvents[selectedOption]?.map((event, index) => (
+                                    <div
+                                        key={index}
+                                        className="bg-white shadow-md rounded-xl overflow-hidden cursor-pointer transition-transform transform hover:scale-105 w-[300px] h-[400px] md:w-[400px] md:h-[500px]"
+                                        onClick={() =>
+                                            triggerPopup((prev) => ({
+                                                isEnabled: prev.event === index ? !prev.isEnabled : true,
+                                                event: index,
+                                            }))
+                                        }
+                                    >
+                                        {popup.isEnabled && popup.event === index ? (
+                                            <div className="h-full p-5 overflow-y-auto">
+                                                <h4 className="text-2xl text-red-500 font-bold mb-2">{event.Title}</h4>
+                                                <p className="text-sm text-gray-500 mb-1">{event.Date}</p>
+                                                <p className="text-gray-700 mb-4 whitespace-pre-line">{event.Description}</p>
+                                                {event.Pdf_Link && (
+                                                    <a
+                                                        className="bg-red-500 text-white hover:bg-red-600 font-bold px-6 py-3 flex justify-center items-center rounded-2xl"
+                                                        href={event.Pdf_Link}
+                                                        onClick={(e) => e.stopPropagation()}
+                                                    >
+                                                        View PDF <ArrowRight size={20} />
+                                                    </a>
+                                                )}
+                                                {event.Impact && (
+                                                    <span className="mt-2 p-4 w-full inline-block text-sm bg-red-100 text-red-500 text-center rounded-2xl">
+                                                        {event.Impact}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        ) : (
+                                            <img
+                                                src={event.Image_Link}
+                                                alt={event.Title}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}</>
+            }
         </div>
-      </section>
-    </div>
-  );
+    );
 }
 
-export default EventsPage;
+export default Events;

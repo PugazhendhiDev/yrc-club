@@ -1,464 +1,115 @@
-import React, { useState, useEffect } from "react";
-import {
-  Heart,
-  Users,
-  Calendar,
-  ArrowRight,
-  Phone,
-  Mail,
-  MapPin,
-  Heart as HeartIcon,
-  AlertCircle,
-  Linkedin,
-} from "lucide-react";
-import Papa from "papaparse";
-import Select from "react-dropdown-select";
-import { ToastContainer, toast } from 'react-toastify';
-import { HashLoader } from "react-spinners";
+import React, { useState, useEffect } from 'react';
 import bgImage from "../assets/bgImage.avif";
+import { Link } from 'react-router';
+import { ArrowRight, AlertCircle, Users, Calendar, HeartIcon } from 'lucide-react';
+import Papa from "papaparse";
 
 function HomePage() {
-  const [upcomingEvents, setUpcomingEvents] = useState([]);
+    const [upcomingEvents, setUpcomingEvents] = useState([]);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    regno: "",
-    dept: "",
-    year: "",
-    bloodGroup: "",
-    age: "",
-    weight: "",
-    lastDonatedDate: "",
-    address: "",
-    hasDonatedBefore: false,
-  });
+    const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENTS;
 
-  const [isSubmit, setIsSubmit] = useState(false);
-
-  const yearOptions = [
-    { id: "I", name: "I" },
-    { id: "II", name: "II" },
-    { id: "III", name: "III" },
-    { id: "IV", name: "IV" },
-  ];
-
-  const bloodGroupOptions = [
-    { id: "A+", name: "A+" },
-    { id: "A-", name: "A-" },
-    { id: "B+", name: "B+" },
-    { id: "B-", name: "B-" },
-    { id: "AB+", name: "AB+" },
-    { id: "AB-", name: "AB-" },
-    { id: "O+", name: "O+" },
-    { id: "O-", name: "O-" },
-  ];
-
-  const upcomingEventLink = import.meta.env.VITE_UPCOMING_EVENTS;
-
-  useEffect(() => {
-    if (sessionStorage.getItem("upcoming_events")) {
-      const data = sessionStorage.getItem("upcoming_events");
-      setUpcomingEvents(JSON.parse(data));
-    }
-    else {
-      fetch(upcomingEventLink)
-        .then((response) => response.text())
-        .then((csvText) => {
-          Papa.parse(csvText, {
-            header: true,
-            skipEmptyLines: true,
-            complete: (results) => {
-              const reversedEvents = results.data.reverse();
-              setUpcomingEvents(reversedEvents);
-              sessionStorage.setItem("upcoming_events", JSON.stringify(reversedEvents));
-            },
-            error: (err) => {
-              console.error("Error parsing CSV", err);
-            },
-          });
-        })
-        .catch((error) => {
-          console.error("Error fetching CSV", error);
-        });
-    }
-  }, []);
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value,
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (parseInt(formData.age) < 18) {
-      toast.error("You must be at least 18 years old to register.");
-      return;
-    }
-
-    if (formData.phone.length !== 10 || !/^\d{10}$/.test(formData.phone)) {
-      toast.error("Phone number must be exactly 10 digits.");
-      return;
-    }
-
-    if (!emailRegex.test(formData.email)) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
-
-    if (!formData.year) {
-      toast.error("Please select your year.");
-      return;
-    }
-
-    if (!formData.bloodGroup) {
-      toast.error("Please select your blood group.");
-      return;
-    }
-
-    if (formData.hasDonatedBefore && !formData.lastDonatedDate) {
-      toast.error("Please provide your last donated date.");
-      return;
-    }
-
-    try {
-      setIsSubmit(true);
-      const formBody = new URLSearchParams(formData).toString();
-
-      const response = await fetch(
-        import.meta.env.VITE_DONOR_FORM,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: formBody,
+    useEffect(() => {
+        if (sessionStorage.getItem("upcoming_events")) {
+            const data = sessionStorage.getItem("upcoming_events");
+            setUpcomingEvents(JSON.parse(data));
         }
-      );
+        else {
+            fetch(upcomingEventLink)
+                .then((response) => response.text())
+                .then((csvText) => {
+                    Papa.parse(csvText, {
+                        header: true,
+                        skipEmptyLines: true,
+                        complete: (results) => {
+                            const reversedEvents = results.data.reverse();
+                            setUpcomingEvents(reversedEvents);
+                            sessionStorage.setItem("upcoming_events", JSON.stringify(reversedEvents));
+                        },
+                        error: (err) => {
+                            console.error("Error parsing CSV", err);
+                        },
+                    });
+                })
+                .catch((error) => {
+                    console.error("Error fetching CSV", error);
+                });
+        }
+    }, []);
 
-      if (response.ok) {
-        toast.success("Registration submitted successfully!");
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          regno: "",
-          dept: "",
-          year: "",
-          bloodGroup: "",
-          age: "",
-          weight: "",
-          lastDonatedDate: "",
-          address: "",
-          hasDonatedBefore: false,
-        });
-        setIsSubmit(false);
-      } else {
-        toast.error("Failed to submit. Please try again later.");
-        setIsSubmit(false);
-      }
-    } catch (error) {
-      toast.error("Error submitting form:", error);
-      setIsSubmit(false);
-    }
-  };
+    return (
+        <div className='flex flex-col gap-4 w-full min-h-screen h-full justify-start items-center pt-20 pb-10 px-4 md:px-10'>
 
-  useEffect(() => {
-    const id = sessionStorage.getItem("scrollToId");
-    if (id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-        sessionStorage.removeItem("scrollToId");
-      }
-    }
-  }, []);
+            <div className="relative w-full h-[85vh] rounded-2xl overflow-hidden">
+                <img
+                    src={bgImage}
+                    alt="cover"
+                    className="w-full h-full bg-red-500 object-cover"
+                />
 
-  return (
-    <div id="scroll-to-top-anchor">
-      <ToastContainer />
+                <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-4 gap-10">
+                    <h1 className="text-white text-5xl md:text-6xl font-bold">
+                        Making a Difference Through Compassion
+                    </h1>
+                    <p className="text-white text-lg md:w-1/2">
+                        Join us in our mission to serve humanity and create positive change in our community through the Youth Red Cross movement at RIT.
+                    </p>
 
-      {/* Hero Section */}
-      <header id="home" className="hero">
-        <div className="hero-image">
-          <img src={bgImage} alt="Volunteers helping" />
-          <div className="hero-overlay"></div>
-        </div>
-
-        <div className="container">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              Making a Difference Through Compassion
-            </h1>
-            <p className="hero-description">
-              Join us in our mission to serve humanity and create positive
-              change in our community through the Youth Red Cross movement at
-              RIT.
-            </p>
-            <button
-              className="hero-button"
-              onClick={() => {
-                const donorSection = document.getElementById("donor");
-                if (donorSection) {
-                  donorSection.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-            >
-              Become a Donor{" "}
-              <ArrowRight size={20} style={{ marginLeft: "0.5rem" }} />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Upcoming Events Alert */}
-      <section className="alert">
-        <div className="container">
-          <div className="alert-content">
-            <AlertCircle size={24} />
-            <div>
-              <span className="alert-title">Upcoming Event: </span>
-              {upcomingEvents.length > 0 ? (
-                <span className="alert-message">{upcomingEvents[0].Title}</span>
-              ) : (
-                <span className="alert-message">No Upcoming Event</span>
-              )}
+                    <Link
+                        className="bg-white text-red-500 hover:bg-red-100 font-bold px-6 py-3 flex gap-2 justify-center items-center rounded-full"
+                        to={"/donor-registration"}
+                    >
+                        Become a Donor <ArrowRight />
+                    </Link>
+                </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="stats">
-        <div className="container">
-          <div className="stats-grid">
-            <div className="stat-item">
-              <Users size={48} className="stat-icon" />
-              <div className="stat-number">500+</div>
-              <div className="stat-label">Active Members</div>
+            <div className="flex gap-2 bg-neutral-100 justify-start items-center md:px-10 px-4 py-10 w-full rounded-2xl">
+                <AlertCircle size={24} color="#ef4444" />
+                <div>
+                    <span className="text-red-500 font-bold">Upcoming Event: </span>
+                    {upcomingEvents.length > 0 ? (
+                        <span>{upcomingEvents[0].Title}</span>
+                    ) : (
+                        <span>No Upcoming Event</span>
+                    )}
+                </div>
             </div>
-            <div className="stat-item">
-              <Calendar size={48} className="stat-icon" />
-              <div className="stat-number">50+</div>
-              <div className="stat-label">Annual Events</div>
-            </div>
-            <div className="stat-item">
-              <HeartIcon size={48} className="stat-icon" />
-              <div className="stat-number">1000+</div>
-              <div className="stat-label">Lives Impacted</div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Events Section */}
-      {
-        upcomingEvents.length > 0 && (
-          <section id="events" className="events">
-            <div className="container">
-              <h2 className="section-title">Upcoming Events</h2>
+            <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
+                <div className="flex flex-col gap-2 justify-center items-center">
+                    <Users size={48} color="#ef4444" />
+                    <div className="text-2xl text-red-500 font-bold">500+</div>
+                    <div className="text-gray-500">Active Members</div>
+                </div>
+                <div className="flex flex-col gap-2 justify-center items-center">
+                    <Calendar size={48} color="#ef4444" />
+                    <div className="text-2xl text-red-500 font-bold">50+</div>
+                    <div className="text-gray-500">Annual Events</div>
+                </div>
+                <div className="flex flex-col gap-2 justify-center items-center">
+                    <HeartIcon size={48} color="#ef4444" />
+                    <div className="text-2xl text-red-500 font-bold">1000+</div>
+                    <div className="text-gray-500">Lives Impacted</div>
+                </div>
+            </div>
 
-              {/* Upcoming Events */}
-              <div className="upcoming-events">
-                <div className="event-list">
-                  {upcomingEvents.map((event, index) => (
-                    <div key={index} className="event-card">
-                      <div className="event-header">
-                        <Calendar size={24} className="event-icon" />
-                        <div className="event-info">
-                          <h4>{event.Title}</h4>
-                          <p className="event-date">{event.Date}</p>
-                          <p className="event-description">{event.Description}</p>
+            {upcomingEvents.length > 0 && (<>
+                <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
+                    <h1 className="text-2xl text-red-500 text-center font-bold">Upcoming Events</h1>
+                </div>
+                {upcomingEvents.map((event, index) => (
+                    <div className="flex gap-10 bg-neutral-100 items-center md:px-10 px-4 py-10 w-full rounded-2xl" key={index}>
+                        <Calendar size={24} color='#ef4444' />
+                        <div>
+                            <h1 className="text-2xl text-red-500 font-bold">{event.Title}</h1>
+                            <p className="text-gray-500">{event.Date}</p>
+                            <p className="text-gray-500">{event.Description}</p>
                         </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        )
-      }
-
-      {/* Blood Donor Registration */}
-      <section id="donor" className="donor-section">
-        <div className="container">
-          <div className="donor-form-container">
-            <div className="donor-header">
-              <h2 className="section-title">Become a Blood Donor</h2>
-            </div>
-            <form className="donor-form" onSubmit={handleSubmit}>
-              <div className="flex-row">
-                <div className="flex-col">
-                  <label>Name</label>
-                  <input className="input" type="text" name="name" placeholder="Enter your name" value={formData.name} required onChange={handleChange} />
-
-                  <label>Email</label>
-                  <input className="input" type="email" name="email" placeholder="Enter your email" value={formData.email} required onChange={handleChange} />
-
-                  <label>Phone Number</label>
-                  <input className="input" type="tel" name="phone" placeholder="Enter your phone number" value={formData.phone} required onChange={handleChange} />
-
-                  <label>Register Number</label>
-                  <input className="input" type="text" name="regno" placeholder="Enter your register number" value={formData.regno} required onChange={handleChange} />
-
-                  <label>Department</label>
-                  <input className="input" type="text" name="dept" placeholder="Enter your department" value={formData.dept} required onChange={handleChange} />
-
-                  <label>Year</label>
-                  <Select
-                    style={{
-                      padding: "5px",
-                      borderRadius: "10px",
-                      border: "2px solid #fee2e2"
-                    }}
-                    options={yearOptions}
-                    labelField="name"
-                    valueField="id"
-                    values={formData.year ? [{ id: formData.year, name: formData.year }] : []}
-                    placeholder="Select your year"
-                    onChange={(values) => {
-                      setFormData({ ...formData, year: values[0]?.id || "" });
-                    }}
-                  />
-                </div>
-
-                <div className="flex-col">
-                  <label>Blood Group</label>
-                  <Select
-                    style={{
-                      padding: "5px",
-                      borderRadius: "10px",
-                      border: "2px solid #fee2e2"
-                    }}
-                    options={bloodGroupOptions}
-                    labelField="name"
-                    valueField="id"
-                    values={formData.bloodGroup ? [{ id: formData.bloodGroup, name: formData.bloodGroup }] : []}
-                    placeholder="Select your blood group"
-                    onChange={(values) => {
-                      setFormData({ ...formData, bloodGroup: values[0]?.id || "" });
-                    }}
-                  />
-
-                  <label>Age</label>
-                  <input className="input" type="number" name="age" placeholder="Enter your age" value={formData.age} required onChange={handleChange} />
-
-                  <label>Weight (kg)</label>
-                  <input className="input" type="number" name="weight" placeholder="Enter your weight" value={formData.weight} required onChange={handleChange} />
-
-                  <label>
-                    <input type="checkbox" name="hasDonatedBefore" checked={formData.hasDonatedBefore} onChange={handleChange} />
-                    Have you donated blood before?
-                  </label>
-
-                  {formData.hasDonatedBefore && (
-                    <>
-                      <label>Last Donated Date</label>
-                      <input className="input" type="date" name="lastDonatedDate" value={formData.lastDonatedDate} max={new Date().toISOString().split("T")[0]} required onChange={handleChange} />
-                    </>
-                  )}
-
-                  <label>Address</label>
-                  <input className="input" type="text" name="address" placeholder="Enter your address" value={formData.address} required onChange={handleChange} />
-                </div>
-              </div>
-              <button className={isSubmit ? "submit-button disabled" : "submit-button"} type="submit" disabled={isSubmit}>{isSubmit ? <HashLoader size={15} color="#fff" /> : "Submit Registration"}</button>
-            </form>
-
-          </div>
+                    </div>))}
+            </>)}
         </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="about">
-        <div className="container">
-          <h2 className="section-title">About Us</h2>
-          <h2 className="section-title">Welcome to the Youth Red Cross Club (YRC)</h2>
-          <p>The Youth Red Cross is a voluntary humanitarian organization dedicated to fostering health, safety, service, and social responsibility among youth. Rooted in the core principles of the Red Cross—humanity, impartiality, neutrality, independence, voluntary service, unity, and universality—our club empowers students to lead with empathy, serve their communities, and respond effectively in times of need.</p>
-          <p>At our institution, the YRC serves as a welfare-driven club that nurtures leadership, compassion, and awareness among students through a variety of educational, social, and wellness-based initiatives. Through hands-on experiences, workshops, and outreach programs, we build a culture of care and civic responsibility.</p>
-          <h2>What We Do:</h2>
-          <ul>
-            <li>Promote health and hygiene awareness</li>
-            <li>Organize emergency and disaster preparedness training</li>
-            <li>Foster leadership and team-building skills</li>
-            <li>Serve the community through service-oriented programs</li>
-            <li>Encourage youth participation in social causes</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="contact">
-        <div className="container">
-          <h2 className="section-title">Get in Touch</h2>
-          <div className="contact-grid">
-            <div className="contact-item">
-              <div>
-                <div className="contact-flex">
-                  <Phone size={24} className="contact-icon" />
-                  <h3 className="contact-label">Phone</h3>
-                </div>
-                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="tel:+91 (044) 2751 2751">+91 (044) 2751 2751</a></p>
-              </div>
-            </div>
-            <div className="contact-item">
-              <div>
-                <div className="contact-flex">
-                  <Mail size={24} className="contact-icon" />
-                  <h3 className="contact-label">Email</h3>
-                </div>
-                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="mailto:yrc@ritchennai.edu.in">yrc@ritchennai.edu.in</a></p>
-              </div>
-            </div>
-            <div className="contact-item">
-              <div>
-                <div className="contact-flex">
-                  <MapPin size={24} className="contact-icon" />
-                  <h3 className="contact-label">Location</h3>
-                </div>
-                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="https://maps.app.goo.gl/sfBsN9gSusexSmsZ8">RIT Campus, Chennai</a></p>
-              </div>
-            </div>
-            <div className="contact-item">
-              <div>
-                <div className="contact-flex">
-                  <Linkedin size={24} className="contact-icon" />
-                  <h3 className="contact-label">Linkedin</h3>
-                </div>
-                <p className="contact-value"><a style={{ color: "#fff" }} className="link" href="https://www.linkedin.com/company/youth-red-cross-rit/">Youth Red Cross RIT</a></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-brand">
-            <Heart size={24} />
-            <div className="footer-brand-text">
-              <span className="footer-brand-title">YRC Club </span>
-              <span className="footer-brand-subtitle">
-                Rajalakshmi Institute of Technology
-              </span>
-            </div>
-          </div>
-          <p className="footer-copyright">
-            © {new Date().getFullYear()} YRC Club - RIT. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </div >
-  );
+    );
 }
 
 export default HomePage;
