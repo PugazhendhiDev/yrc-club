@@ -56,10 +56,10 @@ function HomePage() {
                     </p>
 
                     <Link
-                        className="bg-white text-red-500 hover:bg-red-100 font-bold px-6 py-3 flex gap-2 justify-center items-center rounded-full"
+                        className="bg-white text-red-500 hover:bg-red-100 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-full"
                         to={"/donor-registration"}
                     >
-                        Become a Donor <ArrowRight />
+                        Become a Donor <ArrowRight size={20} />
                     </Link>
                 </div>
             </div>

@@ -73,6 +73,7 @@ function Events() {
     const handleSelectChange = (values) => {
         if (values.length > 0) {
             setSelectedOption(values[0].id);
+            triggerPopup({ isEnabled: false, event: null });
             window.scrollTo(0, 0);
         } else {
             setSelectedOption("");
@@ -115,23 +116,23 @@ function Events() {
                                         }
                                     >
                                         {popup.isEnabled && popup.event === index ? (
-                                            <div className="h-full p-5 overflow-y-auto">
-                                                <h4 className="text-2xl text-red-500 font-bold mb-2">{event.Title}</h4>
-                                                <p className="text-sm text-gray-500 mb-1">{event.Date}</p>
+                                            <div className="flex flex-col gap-2 h-full p-5 overflow-y-auto">
+                                                <h4 className="text-2xl text-red-500 font-bold">{event.Title}</h4>
+                                                <p className="text-sm text-gray-500">{event.Date}</p>
                                                 <p className="text-gray-700 mb-4 whitespace-pre-line">{event.Description}</p>
+                                                {event.Impact && (
+                                                    <span className="p-4 w-full inline-block text-sm bg-red-100 text-red-500 text-center rounded-2xl">
+                                                        {event.Impact}
+                                                    </span>
+                                                )}
                                                 {event.Pdf_Link && (
                                                     <a
-                                                        className="bg-red-500 text-white hover:bg-red-600 font-bold px-6 py-3 flex justify-center items-center rounded-2xl"
+                                                        className="bg-red-500 text-white hover:bg-red-600 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-2xl"
                                                         href={event.Pdf_Link}
                                                         onClick={(e) => e.stopPropagation()}
                                                     >
                                                         View PDF <ArrowRight size={20} />
                                                     </a>
-                                                )}
-                                                {event.Impact && (
-                                                    <span className="mt-2 p-4 w-full inline-block text-sm bg-red-100 text-red-500 text-center rounded-2xl">
-                                                        {event.Impact}
-                                                    </span>
                                                 )}
                                             </div>
                                         ) : (

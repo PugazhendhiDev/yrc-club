@@ -8,16 +8,16 @@ function Navbar() {
     return (
         <>
             <div className='bg-white bg-opacity-80 backdrop-blur-md fixed flex justify-between items-center w-full h-20 z-50 md:pl-10 md:pr-10 pl-4 pr-4'>
-                <div className='flex gap-4 justify-center items-center'>
+                <a className='flex gap-4 justify-center items-center' href="/">
                     <img className='md:w-16 w-10' src={logo} />
                     <h1 className='md:text-2xl text-lg text-red-500 font-bold'>YRC RIT</h1>
-                </div>
+                </a>
                 <div className='md:flex gap-10 hidden'>
                     <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/"}>Home</Link>
                     <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/about"}>About</Link>
                     <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/our-team"}>Our Team</Link>
                     <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/events"}>Events</Link>
-                    <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/contact"}>Contact</Link>
+                    <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/donor-registration"}>Donate</Link>
                 </div>
 
                 <div className='md:hidden'>
@@ -30,7 +30,7 @@ function Navbar() {
                 <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/about"} onClick={() => setIsMenuClicked(false)}>About</Link>
                 <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/our-team"} onClick={() => setIsMenuClicked(false)}>Our Team</Link>
                 <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/events"} onClick={() => setIsMenuClicked(false)}>Events</Link>
-                <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/contact"} onClick={() => setIsMenuClicked(false)}>Contact</Link>
+                <Link className='text-lg text-gray-500 hover:text-red-500 cursor-pointer font-bold' to={"/donor-registration"} onClick={() => setIsMenuClicked(false)}>Donate</Link>
             </div>}
         </>
     );
