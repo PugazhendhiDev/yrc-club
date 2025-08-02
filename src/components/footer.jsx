@@ -35,7 +35,7 @@ function Footer() {
                         <a href="https://www.linkedin.com/company/youth-red-cross-rit/" aria-label="Facebook">
                             <Linkedin className="text-white w-5 h-5 hover:text-red-100" />
                         </a>
-                        <a href="#" aria-label="Instagram">
+                        <a href="https://www.instagram.com/rit._.yrc/" aria-label="Instagram">
                             <Instagram className="text-white w-5 h-5 hover:text-red-100" />
                         </a>
                     </div>
