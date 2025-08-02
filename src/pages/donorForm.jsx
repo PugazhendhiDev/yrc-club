@@ -16,7 +16,7 @@ function DonorForm() {
         weight: "",
         lastDonatedDate: "",
         address: "",
-        isHosteller: false,
+        accommodation: "",
         hasDonatedBefore: false,
     });
 
@@ -78,6 +78,11 @@ function DonorForm() {
             return;
         }
 
+        if (!formData.accommodation) {
+            toast.error("Please select your accommodation.");
+            return;
+        }
+
         if (formData.hasDonatedBefore && !formData.lastDonatedDate) {
             toast.error("Please provide your last donated date.");
             return;
@@ -112,7 +117,7 @@ function DonorForm() {
                     weight: "",
                     lastDonatedDate: "",
                     address: "",
-                    isHosteller: false,
+                    accommodation: "",
                     hasDonatedBefore: false,
                 });
                 setIsSubmit(false);
@@ -258,7 +263,7 @@ function DonorForm() {
                                         name="hasDonatedBefore"
                                         checked={formData.hasDonatedBefore}
                                         onChange={handleChange}
-                                        className="form-checkbox h-5 w-5 text-red-500"
+                                        className="form-checkbox h-5 w-5 text-red-500 cursor-pointer"
                                     />
                                     <span>Have you donated blood before?</span>
                                 </label>
@@ -289,16 +294,31 @@ function DonorForm() {
                                     className="border-2 border-red-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
                                 />
 
-                                <label className="inline-flex items-center space-x-2 text-gray-700">
-                                    <input
-                                        type="checkbox"
-                                        name="isHosteller"
-                                        checked={formData.isHosteller}
-                                        onChange={handleChange}
-                                        className="form-checkbox h-5 w-5 text-red-500"
-                                    />
-                                    <span>Are you an hosteller?</span>
-                                </label>
+                                <label className="block text-gray-700 mb-2">Hosteller/Day Scholar:</label>
+                                <div className="flex flex-col md:flex-row gap-4">
+                                    <label className="inline-flex items-center">
+                                        <input
+                                            type="radio"
+                                            name="accommodation"
+                                            value="Hosteller"
+                                            checked={formData.accommodation === "Hosteller"}
+                                            onChange={handleChange}
+                                            className="form-radio h-5 w-5 text-red-500 cursor-pointer"
+                                        />
+                                        <span className="ml-2 text-gray-700">Hosteller</span>
+                                    </label>
+                                    <label className="inline-flex items-center">
+                                        <input
+                                            type="radio"
+                                            name="accommodation"
+                                            value="Day Scholar"
+                                            checked={formData.accommodation === "Day Scholar"}
+                                            onChange={handleChange}
+                                            className="form-radio h-5 w-5 text-red-500 cursor-pointer"
+                                        />
+                                        <span className="ml-2 text-gray-700">Day Scholar</span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
 
