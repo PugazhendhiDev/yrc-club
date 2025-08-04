@@ -64,14 +64,14 @@ function HomePage() {
                 </div>
             </div>
 
-            <div className="flex gap-2 bg-neutral-100 justify-start items-center md:px-10 px-4 py-10 w-full rounded-2xl">
-                <AlertCircle size={24} color="#b91c1c" />
+            <div className="flex gap-2 bg-red-700 justify-start items-center md:px-10 px-4 py-10 w-full rounded-2xl">
+                <AlertCircle size={24} color="#ffffff" />
                 <div>
-                    <span className="text-red-700 font-bold">Upcoming Event: </span>
+                    <span className="text-white font-bold">Upcoming Event: </span>
                     {upcomingEvents.length > 0 ? (
-                        <span>{upcomingEvents[0].Title}</span>
+                        <span className="text-white">{upcomingEvents[0].Title}</span>
                     ) : (
-                        <span>No Upcoming Event</span>
+                        <span className="text-white">No Upcoming Event</span>
                     )}
                 </div>
             </div>

@@ -127,7 +127,7 @@ function Events() {
                                                 )}
                                                 {event.Pdf_Link && (
                                                     <a
-                                                        className="bg-red-700 text-white hover:bg-red-600 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-2xl"
+                                                        className="bg-red-700 text-white hover:bg-red-800 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-2xl"
                                                         href={event.Pdf_Link}
                                                         onClick={(e) => e.stopPropagation()}
                                                     >
