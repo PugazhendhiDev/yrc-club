@@ -3,7 +3,7 @@ import { Instagram, Linkedin } from "lucide-react";
 
 function Footer() {
     return (
-        <div className="flex flex-col gap-4 justify-center items-center pt-20 pb-10 px-4 md:px-10 bg-red-500 text-neutral-100">
+        <div className="flex flex-col gap-4 justify-center items-center pt-20 pb-10 px-4 md:px-10 bg-red-700 text-neutral-100">
             <div className="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
                 <div>
                     <h2 className="text-white font-bold text-lg mb-2">YRC RIT</h2>
