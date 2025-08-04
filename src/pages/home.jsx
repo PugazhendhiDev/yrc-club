@@ -44,7 +44,7 @@ function HomePage() {
                 <img
                     src={bgImage}
                     alt="cover"
-                    className="w-full h-full bg-red-500 object-cover"
+                    className="w-full h-full bg-red-700 object-cover"
                 />
 
                 <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-4 gap-10">
@@ -56,7 +56,7 @@ function HomePage() {
                     </p>
 
                     <Link
-                        className="bg-white text-red-500 hover:bg-red-100 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-full"
+                        className="bg-white text-red-700 hover:bg-red-100 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-full"
                         to={"/donor-registration"}
                     >
                         Become a Donor <ArrowRight size={20} />
@@ -65,9 +65,9 @@ function HomePage() {
             </div>
 
             <div className="flex gap-2 bg-neutral-100 justify-start items-center md:px-10 px-4 py-10 w-full rounded-2xl">
-                <AlertCircle size={24} color="#ef4444" />
+                <AlertCircle size={24} color="#b91c1c" />
                 <div>
-                    <span className="text-red-500 font-bold">Upcoming Event: </span>
+                    <span className="text-red-700 font-bold">Upcoming Event: </span>
                     {upcomingEvents.length > 0 ? (
                         <span>{upcomingEvents[0].Title}</span>
                     ) : (
@@ -78,31 +78,31 @@ function HomePage() {
 
             <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
                 <div className="flex flex-col gap-2 justify-center items-center">
-                    <Users size={48} color="#ef4444" />
-                    <div className="text-2xl text-red-500 font-bold">500+</div>
+                    <Users size={48} color="#b91c1c" />
+                    <div className="text-2xl text-red-700 font-bold">500+</div>
                     <div className="text-gray-500">Active Members</div>
                 </div>
                 <div className="flex flex-col gap-2 justify-center items-center">
-                    <Calendar size={48} color="#ef4444" />
-                    <div className="text-2xl text-red-500 font-bold">50+</div>
+                    <Calendar size={48} color="#b91c1c" />
+                    <div className="text-2xl text-red-700 font-bold">50+</div>
                     <div className="text-gray-500">Annual Events</div>
                 </div>
                 <div className="flex flex-col gap-2 justify-center items-center">
-                    <HeartIcon size={48} color="#ef4444" />
-                    <div className="text-2xl text-red-500 font-bold">1000+</div>
+                    <HeartIcon size={48} color="#b91c1c" />
+                    <div className="text-2xl text-red-700 font-bold">1000+</div>
                     <div className="text-gray-500">Lives Impacted</div>
                 </div>
             </div>
 
             {upcomingEvents.length > 0 && (<>
                 <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
-                    <h1 className="text-2xl text-red-500 text-center font-bold">Upcoming Events</h1>
+                    <h1 className="text-2xl text-red-700 text-center font-bold">Upcoming Events</h1>
                 </div>
                 {upcomingEvents.map((event, index) => (
                     <div className="flex gap-10 bg-neutral-100 items-center md:px-10 px-4 py-10 w-full rounded-2xl" key={index}>
-                        <Calendar size={24} color='#ef4444' />
+                        <Calendar size={24} color='#b91c1c' />
                         <div>
-                            <h1 className="text-2xl text-red-500 font-bold">{event.Title}</h1>
+                            <h1 className="text-2xl text-red-700 font-bold">{event.Title}</h1>
                             <p className="text-gray-500">{event.Date}</p>
                             <p className="text-gray-500">{event.Description}</p>
                         </div>

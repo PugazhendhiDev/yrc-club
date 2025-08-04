@@ -83,11 +83,11 @@ function Events() {
     return (
         <div className='flex flex-col gap-4 w-full min-h-screen h-full justify-start items-center pt-20 pb-10 px-4 md:px-10'>
             <div className="flex gap-10 md:flex-row flex-col bg-neutral-100 justify-evenly items-center md:px-10 px-4 py-10 w-full rounded-2xl">
-                <h1 className="text-2xl text-red-500 font-bold text-center">Our Events</h1>
+                <h1 className="text-2xl text-red-700 font-bold text-center">Our Events</h1>
             </div>
 
             {loading ? <div className="flex justify-center w-full mt-10">
-                <HashLoader color="#ef4444" />
+                <HashLoader color="#b91c1c" />
             </div> :
                 <><div className="flex gap-4 flex-col sticky top-20 bg-neutral-100 bg-opacity-80 backdrop-blur-md border-2 border-gray-500 justify-evenly items-center py-4 w-full rounded-2xl z-10">
                     <label className="text-lg font-medium">Academic Year:</label>
@@ -117,17 +117,17 @@ function Events() {
                                     >
                                         {popup.isEnabled && popup.event === index ? (
                                             <div className="flex flex-col gap-2 h-full p-5 overflow-y-auto">
-                                                <h4 className="text-2xl text-red-500 font-bold">{event.Title}</h4>
+                                                <h4 className="text-2xl text-red-700 font-bold">{event.Title}</h4>
                                                 <p className="text-sm text-gray-500">{event.Date}</p>
                                                 <p className="text-gray-700 mb-4 whitespace-pre-line">{event.Description}</p>
                                                 {event.Impact && (
-                                                    <span className="p-4 w-full inline-block text-sm bg-red-100 text-red-500 text-center rounded-2xl">
+                                                    <span className="p-4 w-full inline-block text-sm bg-red-100 text-red-700 text-center rounded-2xl">
                                                         {event.Impact}
                                                     </span>
                                                 )}
                                                 {event.Pdf_Link && (
                                                     <a
-                                                        className="bg-red-500 text-white hover:bg-red-600 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-2xl"
+                                                        className="bg-red-700 text-white hover:bg-red-600 font-bold px-6 py-3 flex gap-1 justify-center items-center rounded-2xl"
                                                         href={event.Pdf_Link}
                                                         onClick={(e) => e.stopPropagation()}
                                                     >
