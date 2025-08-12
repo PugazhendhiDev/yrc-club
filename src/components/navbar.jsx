@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import logo from "../assets/logo.svg"
+import ritLogo from "../assets/ritLogo.png";
 import { Link } from 'react-router';
 import { Menu, X } from 'lucide-react';
 
@@ -8,9 +9,9 @@ function Navbar() {
     return (
         <>
             <div className='bg-white bg-opacity-80 backdrop-blur-md fixed flex justify-between items-center w-full h-20 z-50 md:pl-10 md:pr-10 pl-4 pr-4'>
-                <a className='flex gap-4 justify-center items-center' href="/">
-                    <img className='md:w-16 w-10' src={logo} />
-                    <h1 className='md:text-2xl text-lg text-red-700 font-bold'>YRC RIT</h1>
+                <a className='flex gap-2 justify-center items-center' href="/">
+                    <img className='md:w-16 w-14 pr-2 border-r-2 border-r-red-700' src={logo} />
+                    <img className='md:h-12 h-10' src={ritLogo} />
                 </a>
                 <div className='md:flex justify-center items-center gap-10 hidden'>
                     <Link className='text-lg text-gray-500 hover:text-red-700 cursor-pointer font-bold' to={"/"}>Home</Link>
