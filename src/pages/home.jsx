@@ -69,7 +69,10 @@ function HomePage() {
                 <div>
                     <span className="text-white font-bold">Upcoming Event: </span>
                     {upcomingEvents.length > 0 ? (
-                        <span className="text-white">{upcomingEvents[0].Title}</span>
+                        <>
+                            <span className="text-white">{upcomingEvents[0].Title}</span>
+                            {upcomingEvents[0].Link && <a className="text-white hover:text-gray-200 ml-2 border-l-2 pl-2 font-bold" href={upcomingEvents[0].Link}>{upcomingEvents[0].LinkName || "Click Here"}</a>}
+                        </>
                     ) : (
                         <span className="text-white">No Upcoming Event</span>
                     )}
@@ -105,6 +108,7 @@ function HomePage() {
                             <h1 className="text-2xl text-red-700 font-bold">{event.Title}</h1>
                             <p className="text-gray-500">{event.Date}</p>
                             <p className="text-gray-500">{event.Description}</p>
+                            {event.Link && <a className="text-red-700 hover:text-red-800 font-bold" href={event.Link}>{event.LinkName || "Click Here"}</a>}
                         </div>
                     </div>))}
             </>)}
