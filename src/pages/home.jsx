@@ -103,7 +103,6 @@ function HomePage() {
                 </div>
                 {upcomingEvents.map((event, index) => (
                     <div className="flex gap-10 bg-neutral-100 items-center md:px-10 px-4 py-10 w-full rounded-2xl" key={index}>
-                        <Calendar size={24} color='#b91c1c' className="hidden md:block" />
                         <div>
                             <h1 className="text-2xl text-red-700 font-bold">{event.Title}</h1>
                             <p className="text-gray-500">{event.Date}</p>

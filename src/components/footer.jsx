@@ -24,8 +24,7 @@ function Footer() {
 
                 <div>
                     <h2 className="text-white font-bold text-lg mb-2">Contact</h2>
-                    <p className="text-sm">Email: <a href="mailto:yrc@ritchennai.edu.in" className="hover:underline">yrc@ritchennai.edu.in</a></p>
-                    <p className="text-sm">Phone: <a href="tel:+91 (044) 2751 2751" className="hover:underline">+91 (044) 2751 2751</a></p>
+                    <p className="text-sm">Email: <a href="mailto:Youthredcross@ritchennai.edu.in" className="hover:underline">Youthredcross@ritchennai.edu.in</a></p>
                     <p className="text-sm">Rajalakshmi Institute of Technology,<br />Bangalore Highway Road, Kuthambakkam, Chennai, Tamil Nadu - 600124</p>
                 </div>
 
