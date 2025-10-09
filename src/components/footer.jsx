@@ -15,10 +15,10 @@ function Footer() {
                 <div>
                     <h2 className="text-white font-bold text-lg mb-2">Quick Links</h2>
                     <ul className="space-y-1 text-sm">
-                        <li><a href="#about" className="hover:underline">About Us</a></li>
-                        <li><a href="#team" className="hover:underline">Our Team</a></li>
-                        <li><a href="#events" className="hover:underline">Events</a></li>
-                        <li><a href="#donate" className="hover:underline">Donate</a></li>
+                        <li><a href="/about" className="hover:underline">About Us</a></li>
+                        <li><a href="/our-team" className="hover:underline">Our Team</a></li>
+                        <li><a href="/events" className="hover:underline">Events</a></li>
+                        <li><a href="/donor-registration" className="hover:underline">Donate</a></li>
                     </ul>
                 </div>
 
