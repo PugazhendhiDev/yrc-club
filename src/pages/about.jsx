@@ -8,8 +8,8 @@ function About() {
                 <h1 className="text-2xl text-red-700 text-center font-bold">Welcome to the Youth Red Cross Club (YRC)</h1>
             </div>
 
-            <div className='w-full max-w-6xl h-60 md:h-[500px] bg-red-700 overflow-hidden rounded-2xl'>
-                <img className="w-full h-full object-cover" src={groupPhoto} />
+            <div className='w-full max-w-[55.5rem] h-full md:h-[500px] bg-red-700 overflow-hidden rounded-2xl'>
+                <img className="w-full h-full object-contain" src={groupPhoto} />
             </div>
 
             <div className="flex gap-4 flex-col bg-neutral-100 justify-center items-start md:px-10 px-4 py-10 w-full rounded-2xl">
